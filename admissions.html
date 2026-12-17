@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admissions — Northgate University</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <path d="M16 3 29 10v3H3v-3L16 3Zm-9 12h4v9H7v-9Zm7 0h4v9h-4v-9Zm7 0h4v9h-4v-9ZM4 26h24v3H4v-3Z" />
+        </svg>
+        <span class="brand-text">Northgate<em>University</em></span>
+      </a>
+      <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+          <li><a href="programs.html" class="nav-link">Programs</a></li>
+          <li><a href="admissions.html" class="nav-link is-active" aria-current="page">Admissions</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+        <a href="#apply" class="btn btn-primary nav-cta">Apply now</a>
+      </nav>
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav">
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <p class="hero-kicker">Admissions</p>
+        <h1 class="page-title">Applying to Northgate.</h1>
+        <p class="page-lede">We read every application in full. There is no formula — we look at grades, but also at what you have made, led and overcome.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Key dates for Fall 2026</h2>
+          <p class="section-sub">Mark these deadlines; late complete applications roll to the next cycle.</p>
+        </div>
+        <div class="dates-grid">
+          <div class="date-card reveal">
+            <p class="date-when">March 1</p>
+            <h3 class="date-what">Priority deadline</h3>
+            <p>Guaranteed scholarship consideration for all complete applications.</p>
+          </div>
+          <div class="date-card reveal">
+            <p class="date-when">May 15</p>
+            <h3 class="date-what">Final deadline</h3>
+            <p>Space-available basis for domestic and international applicants.</p>
+          </div>
+          <div class="date-card reveal">
+            <p class="date-when">June</p>
+            <h3 class="date-what">Decisions released</h3>
+            <p>Results arrive by email and in the applicant portal.</p>
+          </div>
+          <div class="date-card reveal">
+            <p class="date-when">August 24</p>
+            <h3 class="date-what">Orientation week</h3>
+            <p>Move-in, faculty welcomes and the first-year retreat.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tinted" id="apply">
+      <div class="container apply-grid">
+        <div>
+          <h2 class="section-title">Start your application</h2>
+          <p class="section-sub">Fill in the form below and our admissions office will email you a full application portal link within two working days.</p>
+          <ul class="check-list">
+            <li>High school transcript (or bachelor's degree for graduate programs)</li>
+            <li>One personal statement, up to 600 words</li>
+            <li>One reference letter</li>
+            <li>English proficiency results, if applicable</li>
+          </ul>
+        </div>
+        <form class="apply-form" id="applyForm" novalidate>
+          <div class="form-field">
+            <label for="fullName">Full name</label>
+            <input type="text" id="fullName" name="fullName" autocomplete="name" required />
+            <p class="field-error" data-for="fullName"></p>
+          </div>
+          <div class="form-field">
+            <label for="email">Email address</label>
+            <input type="email" id="email" name="email" autocomplete="email" required />
+            <p class="field-error" data-for="email"></p>
+          </div>
+          <div class="form-field">
+            <label for="program">Program of interest</label>
+            <select id="program" name="program" required>
+              <option value="">Choose a program</option>
+              <option>Undergraduate degree</option>
+              <option>Graduate degree</option>
+              <option>Online degree</option>
+            </select>
+            <p class="field-error" data-for="program"></p>
+          </div>
+          <div class="form-field">
+            <label for="notes">Anything we should know? (optional)</label>
+            <textarea id="notes" name="notes" rows="4"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg btn-block">Request application portal</button>
+          <p class="form-msg" id="applyMsg" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Frequently asked questions</h2>
+          <p class="section-sub">The questions our admissions team hears most often.</p>
+        </div>
+        <div class="accordion" id="faq">
+          <div class="accordion-item">
+            <h3 class="accordion-heading">
+              <button class="accordion-btn" aria-expanded="false" aria-controls="faq1">
+                What are the minimum grades to be admitted?
+                <span class="accordion-icon" aria-hidden="true">+</span>
+              </button>
+            </h3>
+            <div class="accordion-panel" id="faq1" hidden>
+              <p>Most admitted students sit in the top 20% of their class, but there is no fixed cutoff. Strong references and a compelling statement can offset an uneven transcript.</p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-heading">
+              <button class="accordion-btn" aria-expanded="false" aria-controls="faq2">
+                Do you offer scholarships?
+                <span class="accordion-icon" aria-hidden="true">+</span>
+              </button>
+            </h3>
+            <div class="accordion-panel" id="faq2" hidden>
+              <p>Yes. Every complete application is automatically considered for merit scholarships covering 25–100% of tuition. Need-based aid is assessed separately.</p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-heading">
+              <button class="accordion-btn" aria-expanded="false" aria-controls="faq3">
+                Can I transfer from another university?
+                <span class="accordion-icon" aria-hidden="true">+</span>
+              </button>
+            </h3>
+            <div class="accordion-panel" id="faq3" hidden>
+              <p>We accept up to 60 transfer credits from accredited institutions. Credit evaluations are completed within three weeks of receiving your transcript.</p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-heading">
+              <button class="accordion-btn" aria-expanded="false" aria-controls="faq4">
+                Is an interview required?
+                <span class="accordion-icon" aria-hidden="true">+</span>
+              </button>
+            </h3>
+            <div class="accordion-panel" id="faq4" hidden>
+              <p>Interviews are optional for most programs and required for the JD, MBA and Nursing. If one is needed, we will contact you after the initial review.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <p class="footer-name">Northgate University</p>
+        <p class="footer-addr">1200 Riverside Drive<br />Northgate, NG 45012<br />+1 (555) 010-2400</p>
+      </div>
+      <nav class="footer-col" aria-label="Study">
+        <h4 class="footer-heading">Study</h4>
+        <a href="programs.html">Undergraduate</a>
+        <a href="programs.html">Graduate</a>
+        <a href="programs.html">Online degrees</a>
+        <a href="admissions.html">Scholarships</a>
+      </nav>
+      <nav class="footer-col" aria-label="University">
+        <h4 class="footer-heading">University</h4>
+        <a href="about.html">About us</a>
+        <a href="about.html#news">News</a>
+        <a href="contact.html">Contact</a>
+        <a href="admissions.html">Admissions</a>
+      </nav>
+      <div class="footer-col">
+        <h4 class="footer-heading">Stay connected</h4>
+        <p class="footer-note">Get open-day dates and deadline reminders by email.</p>
+        <form class="footer-form" id="footerForm" novalidate>
+          <label class="visually-hidden" for="footerEmail">Email address</label>
+          <input type="email" id="footerEmail" name="email" placeholder="you@example.com" required />
+          <button type="submit" class="btn btn-primary">Join</button>
+        </form>
+        <p class="form-msg" id="footerMsg" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© 2026 Northgate University. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
