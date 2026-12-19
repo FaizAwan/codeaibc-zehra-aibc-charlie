@@ -115,6 +115,9 @@ button {
   margin: 0 0 0.5rem;
   font-size: clamp(2rem, 5vw, 3rem);
 }
+.hero h1 em {
+  font-style: italic;
+}
 .hero p {
   margin: 0 0 1.5rem;
   font-size: 1rem;
@@ -172,6 +175,7 @@ button {
 }
 .gallery-grid img {
   width: 100%;
+  aspect-ratio: 3 / 2;
   border-radius: var(--radius);
   object-fit: cover;
 }
@@ -233,6 +237,14 @@ button {
   padding: 0.5rem;
   border: 1px solid var(--clr-muted);
   border-radius: var(--radius);
+}
+.form-group input:focus-visible,
+.form-group select:focus-visible,
+.btn:focus-visible,
+a:focus-visible,
+.burger:focus-visible {
+  outline: 2px solid var(--clr-primary);
+  outline-offset: 2px;
 }
 .form-message {
   margin-top: 0.5rem;
