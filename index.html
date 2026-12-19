@@ -1,166 +1,279 @@
 <!doctype html>
 <html lang="en">
-  <head>
+<head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>TravelNest — Explore The World</title>
-    <meta
-      name="description"
-      content="TravelNest — premium travel agency demo. Handcrafted tours to Dubai, Paris, Maldives, Switzerland and more."
-    />
+    <title>Nexora AI — Automate Your Business With Intelligent AI</title>
+    <meta name="description" content="Nexora AI is an intelligent automation platform for startups, agencies and enterprises. Deploy AI agents that handle support, sales and operations." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
-      rel="stylesheet"
-    />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ink: 'var(--c-ink)',
+                        surface: 'var(--c-surface)',
+                        raised: 'var(--c-raised)',
+                        line: 'var(--c-line)',
+                        mist: 'var(--c-mist)',
+                        accent: 'var(--c-accent)',
+                        amber: 'var(--c-cta)'
+                    },
+                    fontFamily: {
+                        body: ['var(--font-body)'],
+                        display: ['var(--font-display)']
+                    }
+                }
+            }
+        };
+    </script>
     <link rel="stylesheet" href="css/style.css" />
-  </head>
-  <body>
-    <nav class="navbar">
-      <div class="container nav-inner">
-        <a href="#home" class="logo">
-          <span class="logo-mark">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M12 2L15 8h6l-4.5 4 1.5 6L12 14l-5.5 5 1.5-6L6 8h6z" />
-            </svg>
-          </span>
-          <span>TravelNest</span>
-          <em>Explorer</em>
-        </a>
-        <ul class="nav-links" id="navLinks">
-          <li><a href="#home">Home</a></li>
-          <li><a href="#destinations">Destinations</a></li>
-          <li><a href="#tours">Tours</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-        <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu">
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
-      </div>
-    </nav>
+</head>
+<body class="bg-ink text-mist font-body antialiased">
 
-    <main>
-      <!-- Hero -->
-      <section class="hero" id="home">
-        <div class="container hero-inner">
-          <p class="hero-kicker">Handcrafted journeys since day one</p>
-          <h1 class="hero-title">Explore the world, one nest at a time</h1>
-          <p class="hero-sub">
-            Small-group tours to the places you have always dreamed about — planned by
-            people who have been there, priced without surprises.
-          </p>
-          <div class="hero-actions">
-            <a href="#tours" class="btn btn-primary">Browse tours</a>
-            <a href="#destinations" class="btn btn-ghost">See destinations</a>
-          </div>
-        </div>
-        <div class="hero-art" aria-hidden="true">
-          <span class="hero-blob hero-blob-1"></span>
-          <span class="hero-blob hero-blob-2"></span>
-          <span class="hero-blob hero-blob-3"></span>
-        </div>
-      </section>
-
-      <!-- Destinations -->
-      <section class="section" id="destinations">
-        <div class="container">
-          <div class="section-head center">
-            <p class="eyebrow">Destinations</p>
-            <h2 class="section-title">Where we travel next</h2>
-            <p class="section-sub">
-              Four regions, four very different trips. Every itinerary is capped at
-              twelve travellers so nothing ever feels rushed.
-            </p>
-          </div>
-          <ul class="dest-grid" id="destGrid"></ul>
-        </div>
-      </section>
-
-      <!-- Tours -->
-      <section class="section section-alt" id="tours">
-        <div class="container">
-          <div class="section-head center">
-            <p class="eyebrow">Tours</p>
-            <h2 class="section-title">Featured departures</h2>
-            <p class="section-sub">
-              Prices are per person, flights included. Pick a date and reserve your
-              seat — you can cancel free up to 30 days before departure.
-            </p>
-          </div>
-          <ul class="tour-grid" id="tourGrid"></ul>
-        </div>
-      </section>
-
-      <!-- Contact -->
-      <section class="section" id="contact">
-        <div class="container">
-          <div class="section-head">
-            <p class="eyebrow">Contact</p>
-            <h2 class="section-title">Tell us where you want to go</h2>
-            <p class="section-sub">
-              Send a note and a travel planner replies within two working days.
-            </p>
-          </div>
-          <form class="contact-form" id="contactForm" novalidate>
-            <div class="form-row">
-              <div class="form-field">
-                <label for="name">Full name</label>
-                <input type="text" id="name" name="name" autocomplete="name" required />
-              </div>
-              <div class="form-field">
-                <label for="email">Email address</label>
-                <input type="email" id="email" name="email" autocomplete="email" required />
-              </div>
+    <!-- Navbar -->
+    <header class="fixed top-0 inset-x-0 z-50 nav-blur">
+        <div class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between">
+            <a href="#top" class="flex items-center gap-2.5 font-display font-semibold text-lg text-white">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <rect x="2" y="2" width="20" height="20" rx="6" class="fill-accent/15"/>
+                    <path d="M8 15V9l4 4 4-4v6" stroke="var(--c-accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Nexora<span class="text-accent">AI</span>
+            </a>
+            <nav class="hidden md:flex items-center gap-8 text-sm" aria-label="Main">
+                <a class="nav-link" href="#features">Features</a>
+                <a class="nav-link" href="#how">How it works</a>
+                <a class="nav-link" href="#pricing">Pricing</a>
+                <a class="nav-link" href="#faq">FAQ</a>
+            </nav>
+            <div class="hidden md:flex items-center gap-3">
+                <a href="#pricing" class="text-sm text-mist/80 hover:text-white transition-colors">Sign in</a>
+                <a href="#cta" class="btn-cta">Get started</a>
             </div>
-            <div class="form-field">
-              <label for="message">Your message</label>
-              <textarea id="message" name="message" rows="5" required></textarea>
-            </div>
-            <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
-            <button type="submit" class="btn btn-gold">Send message</button>
-          </form>
+            <button id="menuBtn" class="md:hidden menu-btn" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu">
+                <span></span><span></span><span></span>
+            </button>
         </div>
-      </section>
+        <div id="mobileMenu" class="md:hidden hidden border-t border-line bg-surface">
+            <nav class="px-5 py-4 flex flex-col gap-1" aria-label="Mobile">
+                <a class="mob-link" href="#features">Features</a>
+                <a class="mob-link" href="#how">How it works</a>
+                <a class="mob-link" href="#pricing">Pricing</a>
+                <a class="mob-link" href="#faq">FAQ</a>
+                <a class="mob-link font-semibold text-white" href="#cta">Get started</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="top">
+        <!-- Hero -->
+        <section class="relative pt-36 pb-20 md:pt-44 md:pb-28 overflow-hidden">
+            <div class="hero-glow" aria-hidden="true"></div>
+            <div class="max-w-6xl mx-auto px-5 grid md:grid-cols-2 gap-12 items-center">
+                <div class="reveal">
+                    <h1 class="font-display font-bold text-white leading-[1.08] text-[clamp(2.4rem,6vw,4rem)]">
+                        Automate your business with intelligent AI
+                    </h1>
+                    <p class="mt-5 text-lg text-mist/80 max-w-md">
+                        Deploy AI agents that answer customers, qualify leads and run your operations — trained on your own data, live in minutes.
+                    </p>
+                    <div class="mt-8 flex flex-wrap gap-3">
+                        <a href="#cta" class="btn-cta">Start free trial</a>
+                        <a href="#how" class="btn-ghost">Watch how it works</a>
+                    </div>
+                    <p class="mt-4 text-sm text-mist/50">No credit card required. 14-day trial on every plan.</p>
+                </div>
+                <div class="reveal product-card" aria-label="Product preview">
+                    <div class="flex items-center gap-2 px-4 py-3 border-b border-line text-xs text-mist/50">
+                        <span class="dot bg-red-400/70"></span>
+                        <span class="dot bg-amber/70"></span>
+                        <span class="dot bg-accent/70"></span>
+                        <span class="ml-2">nexora dashboard</span>
+                    </div>
+                    <div class="p-5 grid gap-3">
+                        <div class="stat-tile">
+                            <p class="text-xs text-mist/50">Conversations handled today</p>
+                            <p class="font-display text-2xl text-white"><span class="counter" data-to="1284">0</span></p>
+                        </div>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div class="stat-tile">
+                                <p class="text-xs text-mist/50">Resolution rate</p>
+                                <p class="font-display text-2xl text-accent"><span class="counter" data-to="92">0</span>%</p>
+                            </div>
+                            <div class="stat-tile">
+                                <p class="text-xs text-mist/50">Avg. response</p>
+                                <p class="font-display text-2xl text-white">1.8s</p>
+                            </div>
+                        </div>
+                        <div class="stat-tile">
+                            <p class="text-xs text-mist/50 mb-2">Live activity</p>
+                            <div class="h-16 flex items-end gap-1" id="sparkline" aria-hidden="true"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features (bento) -->
+        <section id="features" class="py-20 md:py-28">
+            <div class="max-w-6xl mx-auto px-5">
+                <div class="max-w-xl reveal">
+                    <h2 class="font-display font-bold text-white text-[clamp(1.8rem,4vw,2.6rem)]">One platform, every workflow</h2>
+                    <p class="mt-4 text-mist/75">Everything your team needs to put AI to work across support, sales and back office.</p>
+                </div>
+                <div class="mt-12 grid gap-4 md:grid-cols-3">
+                    <article class="bento md:col-span-2 reveal">
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l3 6 6 1-4.5 4 1 6L12 17l-5.5 3 1-6L3 10l6-1z"/></svg>
+                        <h3 class="font-display text-xl text-white">Autonomous agents</h3>
+                        <p class="mt-2 text-mist/70">Agents that resolve tickets end to end — refunds, bookings, lookups — with human handoff when confidence drops.</p>
+                    </article>
+                    <article class="bento reveal">
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v6H4zM4 14h16v6H4z"/></svg>
+                        <h3 class="font-display text-xl text-white">Train on your data</h3>
+                        <p class="mt-2 text-mist/70">Upload docs, connect your site or sync a knowledge base. Answers stay grounded in your content.</p>
+                    </article>
+                    <article class="bento reveal">
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16" stroke="var(--c-accent)" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+                        <h3 class="font-display text-xl text-white">120+ integrations</h3>
+                        <p class="mt-2 text-mist/70">Slack, HubSpot, Shopify, Stripe, Notion and more — plug agents into the tools you already run.</p>
+                    </article>
+                    <article class="bento md:col-span-2 reveal">
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V8l8-4 8 4v12" fill="none" stroke="var(--c-accent)" stroke-width="2" stroke-linejoin="round"/></svg>
+                        <h3 class="font-display text-xl text-white">Enterprise-grade security</h3>
+                        <p class="mt-2 text-mist/70">SOC 2 Type II, EU data residency, SSO and role-based access. Your data is never used to train shared models.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- How it works -->
+        <section id="how" class="py-20 md:py-28 border-t border-line">
+            <div class="max-w-6xl mx-auto px-5">
+                <h2 class="font-display font-bold text-white text-[clamp(1.8rem,4vw,2.6rem)] reveal">Live in three steps</h2>
+                <ol class="mt-12 grid gap-4 md:grid-cols-3">
+                    <li class="step reveal">
+                        <span class="step-num">1</span>
+                        <h3 class="font-display text-lg text-white">Connect your knowledge</h3>
+                        <p class="mt-2 text-mist/70">Point Nexora at your docs, website or help centre. It indexes everything in minutes.</p>
+                    </li>
+                    <li class="step reveal">
+                        <span class="step-num">2</span>
+                        <h3 class="font-display text-lg text-white">Choose your agents</h3>
+                        <p class="mt-2 text-mist/70">Pick from ready-made templates — support, lead qualification, scheduling — or build your own.</p>
+                    </li>
+                    <li class="step reveal">
+                        <span class="step-num">3</span>
+                        <h3 class="font-display text-lg text-white">Deploy and monitor</h3>
+                        <p class="mt-2 text-mist/70">Go live on chat, email or voice. Track resolution and revenue impact from one dashboard.</p>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- Pricing -->
+        <section id="pricing" class="py-20 md:py-28 border-t border-line">
+            <div class="max-w-6xl mx-auto px-5">
+                <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 reveal">
+                    <div class="max-w-lg">
+                        <h2 class="font-display font-bold text-white text-[clamp(1.8rem,4vw,2.6rem)]">Simple, scalable pricing</h2>
+                        <p class="mt-4 text-mist/75">Start free. Upgrade when your agents start paying for themselves.</p>
+                    </div>
+                    <div class="flex items-center gap-3 text-sm" role="group" aria-label="Billing period">
+                        <span id="monthlyLabel" class="font-medium text-white">Monthly</span>
+                        <button id="billingToggle" class="billing-switch" role="switch" aria-checked="false" aria-label="Toggle yearly billing">
+                            <span class="billing-knob"></span>
+                        </button>
+                        <span id="yearlyLabel" class="text-mist/60">Yearly, save 20%</span>
+                    </div>
+                </div>
+                <div class="mt-12 grid gap-4 md:grid-cols-3" id="pricingGrid"></div>
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section class="py-20 md:py-28 border-t border-line">
+            <div class="max-w-6xl mx-auto px-5">
+                <h2 class="font-display font-bold text-white text-[clamp(1.8rem,4vw,2.6rem)] reveal">Teams shipping with Nexora</h2>
+                <div class="mt-12 grid gap-4 md:grid-cols-3">
+                    <figure class="bento reveal">
+                        <blockquote class="text-mist/85">"Our support queue dropped 60% in the first month. The agent handles refunds better than the macros we had before."</blockquote>
+                        <figcaption class="mt-4 text-sm text-mist/50">Dana Whitfield, Head of Support at Loopdesk</figcaption>
+                    </figure>
+                    <figure class="bento reveal">
+                        <blockquote class="text-mist/85">"We qualified 3x more trial signups without hiring. Setup genuinely took one afternoon."</blockquote>
+                        <figcaption class="mt-4 text-sm text-mist/50">Marcus Osei, Founder of Brightlane</figcaption>
+                    </figure>
+                    <figure class="bento reveal">
+                        <blockquote class="text-mist/85">"The audit logs and SSO made approvals easy. It is the first AI tool our security team signed off on."</blockquote>
+                        <figcaption class="mt-4 text-sm text-mist/50">Priya Raman, CTO at Northgate Logistics</figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section id="faq" class="py-20 md:py-28 border-t border-line">
+            <div class="max-w-3xl mx-auto px-5">
+                <h2 class="font-display font-bold text-white text-[clamp(1.8rem,4vw,2.6rem)] reveal">Frequently asked questions</h2>
+                <div class="mt-10" id="faqList"></div>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section id="cta" class="py-20 md:py-28 border-t border-line">
+            <div class="max-w-3xl mx-auto px-5 text-center reveal">
+                <h2 class="font-display font-bold text-white text-[clamp(2rem,5vw,3rem)]">Put your busywork on autopilot</h2>
+                <p class="mt-5 text-mist/75 text-lg">Join the teams using Nexora to answer customers, qualify leads and run operations around the clock.</p>
+                <form id="trialForm" class="mt-8 flex flex-col sm:flex-row gap-3 max-w-md mx-auto" novalidate>
+                    <label class="sr-only" for="trialEmail">Work email</label>
+                    <input id="trialEmail" type="email" name="email" autocomplete="email" placeholder="Work email" class="input" required />
+                    <button type="submit" class="btn-cta whitespace-nowrap">Start free trial</button>
+                </form>
+                <p id="trialStatus" class="mt-3 text-sm min-h-6" role="status" aria-live="polite"></p>
+            </div>
+        </section>
     </main>
 
-    <footer class="footer">
-      <div class="container footer-inner">
-        <p class="footer-logo">TravelNest Explorer</p>
-        <p class="footer-note">
-          Demo site — tours and prices are sample data for learning purposes.
-        </p>
-        <ul class="footer-links">
-          <li><a href="#home">Home</a></li>
-          <li><a href="#destinations">Destinations</a></li>
-          <li><a href="#tours">Tours</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-      </div>
+    <!-- Footer -->
+    <footer class="border-t border-line py-12">
+        <div class="max-w-6xl mx-auto px-5 grid gap-8 md:grid-cols-4 text-sm">
+            <div>
+                <p class="font-display font-semibold text-white text-lg">Nexora AI</p>
+                <p class="mt-2 text-mist/50">Intelligent automation for modern teams. Demo site — content is sample data.</p>
+            </div>
+            <nav aria-label="Product">
+                <p class="text-white mb-3">Product</p>
+                <ul class="space-y-2 text-mist/60">
+                    <li><a class="foot-link" href="#features">Features</a></li>
+                    <li><a class="foot-link" href="#pricing">Pricing</a></li>
+                    <li><a class="foot-link" href="#faq">FAQ</a></li>
+                </ul>
+            </nav>
+            <nav aria-label="Company">
+                <p class="text-white mb-3">Company</p>
+                <ul class="space-y-2 text-mist/60">
+                    <li><a class="foot-link" href="#top">About</a></li>
+                    <li><a class="foot-link" href="#top">Careers</a></li>
+                    <li><a class="foot-link" href="#top">Contact</a></li>
+                </ul>
+            </nav>
+            <nav aria-label="Legal">
+                <p class="text-white mb-3">Legal</p>
+                <ul class="space-y-2 text-mist/60">
+                    <li><a class="foot-link" href="#top">Privacy</a></li>
+                    <li><a class="foot-link" href="#top">Terms</a></li>
+                </ul>
+            </nav>
+        </div>
+        <p class="max-w-6xl mx-auto px-5 mt-10 text-xs text-mist/40">© 2025 Nexora AI. All rights reserved.</p>
     </footer>
 
-    <!-- Booking dialog -->
-    <div class="dialog-backdrop" id="dialogBackdrop" hidden></div>
-    <div class="dialog" id="bookingDialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle" hidden>
-      <button class="dialog-close" id="dialogClose" aria-label="Close dialog">&times;</button>
-      <h3 class="dialog-title" id="dialogTitle">Reserve your seat</h3>
-      <p class="dialog-sub" id="dialogSub"></p>
-      <form class="dialog-form" id="bookingForm" novalidate>
-        <div class="form-field">
-          <label for="bkName">Full name</label>
-          <input type="text" id="bkName" required />
-        </div>
-        <div class="form-field">
-          <label for="bkEmail">Email address</label>
-          <input type="email" id="bkEmail" required />
-        </div>
-        <p class="form-status" id="bkStatus" role="status" aria-live="polite"></p>
-        <button type="submit" class="btn btn-primary btn-block">Confirm reservation</button>
-      </form>
-    </div>
-
     <script src="js/app.js"></script>
-  </body>
+</body>
 </html>
