@@ -51,9 +51,10 @@ h3{font-size: clamp(1.75rem, 3.5vw, 2.5rem);}
 .burger{display:none; flex-direction:column; gap:4px; background:transparent; border:none; cursor:pointer;}
 .burger span{width:22px; height:3px; background:var(--clr-text);}
 
-/* Mobile Menu */
+/* Mobile Menu (hidden until opened on small screens) */
 .mobile-menu{display:none; flex-direction:column; background:var(--clr-bg); padding:1rem 0;}
 .mobile-menu a{padding:0.75rem 1rem; font-weight:500;}
+.mobile-menu.open{display:flex;}
 
 /* Hero */
 .hero{background:url('https://picsum.photos/seed/hero/1920/1080') no-repeat center/cover; color:#fff; text-align:center;}
@@ -96,7 +97,6 @@ h3{font-size: clamp(1.75rem, 3.5vw, 2.5rem);}
 @media(max-width:768px){
   .nav-links{display:none;}
   .burger{display:flex;}
-  .mobile-menu{display:flex;}
   .booking-form{grid-template-columns:1fr;}
 }
 
