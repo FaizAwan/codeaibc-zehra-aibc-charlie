@@ -1,33 +1,26 @@
-// Mobile menu toggle
 document.addEventListener('DOMContentLoaded', () => {
-  const burger = document.querySelector('.burger');
-  const mobileMenu = document.getElementById('mobileMenu');
-
-  const setMenu = (open) => {
-    burger.setAttribute('aria-expanded', String(open));
-    mobileMenu.style.display = open ? 'flex' : 'none';
-  };
-
-  burger.addEventListener('click', () => {
-    const expanded = burger.getAttribute('aria-expanded') === 'true';
-    setMenu(!expanded);
-  });
-
-  // Close the mobile menu when a link inside it is tapped
-  mobileMenu.querySelectorAll('a').forEach((link) => {
-    link.addEventListener('click', () => setMenu(false));
-  });
-
-  // Update year in footer
+  // Set current year
   document.getElementById('year').textContent = new Date().getFullYear();
 
-  // Form handling
+  // Mobile menu toggle
+  const burger = document.querySelector('.burger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  burger.addEventListener('click', () => {
+    const expanded = burger.getAttribute('aria-expanded') === 'true' || false;
+    burger.setAttribute('aria-expanded', !expanded);
+    mobileMenu.style.display = expanded ? 'none' : 'flex';
+  });
+
+  // Booking form handling
   const form = document.getElementById('bookingForm');
   const messageEl = document.getElementById('formMessage');
-  form.addEventListener('submit', (e) => {
+
+  form.addEventListener('submit', e => {
     e.preventDefault();
+    // Simple validation
     if (!form.checkValidity()) {
-      form.reportValidity();
+      messageEl.textContent = 'Please fill out all required fields.';
+      messageEl.style.color = 'red';
       return;
     }
     const data = {
@@ -36,14 +29,12 @@ document.addEventListener('DOMContentLoaded', () => {
       service: form.service.value,
       date: form.date.value
     };
-    try {
-      const bookings = JSON.parse(localStorage.getItem('bookings') || '[]');
-      bookings.push(data);
-      localStorage.setItem('bookings', JSON.stringify(bookings));
-      messageEl.textContent = 'Your request has been saved!';
-      form.reset();
-    } catch (err) {
-      messageEl.textContent = 'Error saving your request.';
-    }
+    // Save to localStorage as demo
+    const bookings = JSON.parse(localStorage.getItem('bookings') || '[]');
+    bookings.push(data);
+    localStorage.setItem('bookings', JSON.stringify(bookings));
+    messageEl.textContent = 'Your request has been saved! (demo only)';
+    messageEl.style.color = 'green';
+    form.reset();
   });
 });

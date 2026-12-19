@@ -1,177 +1,183 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>GlowStudio — Luxury Beauty Salon</title>
-<meta name="description" content="GlowStudio is a luxury beauty salon offering facials, styling, nails and bridal makeup. Book your glow today." />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="./css/style.css" />
-</head>
-<body>
-  <!-- Navigation -->
-  <nav class="nav" aria-label="Primary">
-    <div class="container nav-inner">
-      <a href="#" class="logo">Glow<em>Studio</em></a>
-      <ul class="nav-links" role="list">
-        <li><a href="#services">Services</a></li>
-        <li><a href="#gallery">Gallery</a></li>
-        <li><a href="#reviews">Reviews</a></li>
-        <li><a href="#booking">Book</a></li>
-      </ul>
-      <a href="#booking" class="btn btn-rose nav-cta">Book Now</a>
-      <button class="burger" aria-label="Menu" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-    <div class="mobile-menu" id="mobileMenu">
-      <a href="#services">Services</a>
-      <a href="#gallery">Gallery</a>
-      <a href="#reviews">Reviews</a>
-      <a href="#booking">Book</a>
-    </div>
-  </nav>
-
-  <!-- Hero -->
-  <section class="hero" id="hero">
-    <div class="container">
-      <h1>Reveal Your <em>Radiance</em></h1>
-      <p>Indulge in premium facial, hair, nail and bridal makeup experiences crafted just for you.</p>
-      <div class="hero-actions">
-        <a href="#services" class="btn btn-outline">Our Services</a>
-        <a href="#booking" class="btn btn-rose">Book Now</a>
-      </div>
-      <p class="hero-note">*All treatments follow strict hygiene standards.</p>
-    </div>
-  </section>
-
-  <!-- Services -->
-  <section class="services" id="services">
-    <div class="container">
-      <div class="section-head">
-        <h2>Signature Services</h2>
-        <p>Luxury treatments designed to refresh, renew, and reveal your natural glow.</p>
-      </div>
-      <div class="services-grid">
-        <div class="card">
-          <h3>Classic Facial</h3>
-          <p>A soothing cleanse, exfoliation, and mask to rejuvenate skin.</p>
-          <p class="price">From $85</p>
-        </div>
-        <div class="card">
-          <h3>Bridal Makeup</h3>
-          <p>Tailored look that lasts all day, with a trial session included.</p>
-          <p class="price">From $250</p>
-        </div>
-        <div class="card">
-          <h3>Hair Styling</h3>
-          <p>Cut, color, and style using premium products for lasting shine.</p>
-          <p class="price">From $120</p>
-        </div>
-        <div class="card">
-          <h3>Gel Nail Art</h3>
-          <p>Long‑lasting gel polish with custom designs.</p>
-          <p class="price">From $45</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Gallery -->
-  <section class="gallery" id="gallery">
-    <div class="container">
-      <div class="section-head">
-        <h2>Our Studio</h2>
-        <p>Step inside our elegant space where beauty meets comfort.</p>
-      </div>
-      <div class="gallery-grid">
-        <img src="https://picsum.photos/seed/1/600/400" alt="Elegant reception area">
-        <img src="https://picsum.photos/seed/2/600/400" alt="Private treatment room">
-        <img src="https://picsum.photos/seed/3/600/400" alt="Stylish manicure station">
-        <img src="https://picsum.photos/seed/4/600/400" alt="Professional makeup setup">
-        <img src="https://picsum.photos/seed/5/600/400" alt="Relaxing lounge area">
-        <img src="https://picsum.photos/seed/6/600/400" alt="Hair styling station">
-      </div>
-    </div>
-  </section>
-
-  <!-- Reviews -->
-  <section class="reviews" id="reviews">
-    <div class="container">
-      <div class="section-head">
-        <h2>What Clients Say</h2>
-        <p>Real experiences from the women who love GlowStudio.</p>
-      </div>
-      <div class="reviews-grid">
-        <blockquote class="review">
-          <p>“The facial left my skin feeling like silk. I’ve never looked better!”</p>
-          <footer>— Maya L., 28</footer>
-        </blockquote>
-        <blockquote class="review">
-          <p>“My wedding day makeup was flawless and lasted all night. Thank you!”</p>
-          <footer>— Priya K., 31</footer>
-        </blockquote>
-        <blockquote class="review">
-          <p>“The nail art is beyond stunning. I get compliments everywhere.”</p>
-          <footer>— Lena S., 24</footer>
-        </blockquote>
-      </div>
-    </div>
-  </section>
-
-  <!-- Booking Form -->
-  <section class="booking" id="booking">
-    <div class="container">
-      <div class="section-head">
-        <h2>Reserve Your Experience</h2>
-        <p>Fill the form below. Your request is saved locally for demo purposes.</p>
-      </div>
-      <form id="bookingForm" class="booking-form" novalidate>
-        <div class="form-group">
-          <label for="name">Full Name</label>
-          <input type="text" id="name" name="name" required />
-        </div>
-        <div class="form-group">
-          <label for="email">Email address</label>
-          <input type="email" id="email" name="email" required />
-        </div>
-        <div class="form-group">
-          <label for="service">Service</label>
-          <select id="service" name="service" required>
-            <option value="">Choose…</option>
-            <option>Classic Facial</option>
-            <option>Bridal Makeup</option>
-            <option>Hair Styling</option>
-            <option>Gel Nail Art</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label for="date">Preferred Date</label>
-          <input type="date" id="date" name="date" required />
-        </div>
-        <button type="submit" class="btn btn-rose">Submit</button>
-        <p id="formMessage" class="form-message" aria-live="polite"></p>
-      </form>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer class="footer">
-    <div class="container">
-      <p>&copy; <span id="year"></span> GlowStudio. All rights reserved.</p>
-      <nav aria-label="Footer">
-        <ul class="footer-links" role="list">
-          <li><a href="#hero">Home</a></li>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GlowStudio — Luxury Beauty Salon</title>
+    <meta
+      name="description"
+      content="GlowStudio is a luxury beauty salon offering facials, styling, nails and bridal makeup. Book your glow today."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav class="nav" aria-label="Primary">
+      <div class="container nav-inner">
+        <a href="#" class="logo">Glow<em>Studio</em></a>
+        <ul class="nav-links" role="list">
           <li><a href="#services">Services</a></li>
           <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#reviews">Reviews</a></li>
           <li><a href="#booking">Book</a></li>
         </ul>
-      </nav>
-    </div>
-  </footer>
+        <a href="#booking" class="btn btn-rose nav-cta">Book Now</a>
+        <button class="burger" aria-label="Menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+      <div class="mobile-menu" id="mobileMenu">
+        <a href="#services">Services</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#booking">Book</a>
+      </div>
+    </nav>
 
-<script src="./js/app.js"></script>
-</body>
+    <!-- Hero -->
+    <section class="hero" id="hero">
+      <div class="container">
+        <h1>Reveal Your <em>Radiance</em></h1>
+        <p>Indulge in premium facial, hair, nail and bridal makeup experiences crafted just for you.</p>
+        <div class="hero-actions">
+          <a href="#services" class="btn btn-outline">Our Services</a>
+          <a href="#booking" class="btn btn-rose">Book Now</a>
+        </div>
+        <p class="hero-note">*All treatments follow strict hygiene standards.</p>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section class="services" id="services">
+      <div class="container">
+        <div class="section-head">
+          <h2>Signature Services</h2>
+          <p>Luxury treatments designed to refresh, renew, and reveal your natural glow.</p>
+        </div>
+        <div class="services-grid">
+          <div class="card">
+            <h3>Classic Facial</h3>
+            <p>A soothing cleanse, exfoliation, and mask to rejuvenate skin.</p>
+            <p class="price">From $85</p>
+          </div>
+          <div class="card">
+            <h3>Bridal Makeup</h3>
+            <p>Tailored look that lasts all day, with a trial session included.</p>
+            <p class="price">From $250</p>
+          </div>
+          <div class="card">
+            <h3>Hair Styling</h3>
+            <p>Cut, color, and style using premium products for lasting shine.</p>
+            <p class="price">From $120</p>
+          </div>
+          <div class="card">
+            <h3>Gel Nail Art</h3>
+            <p>Long‑lasting gel polish with custom designs.</p>
+            <p class="price">From $45</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery -->
+    <section class="gallery" id="gallery">
+      <div class="container">
+        <div class="section-head">
+          <h2>Our Studio</h2>
+          <p>Step inside our elegant space where beauty meets comfort.</p>
+        </div>
+        <div class="gallery-grid">
+          <img src="https://picsum.photos/seed/1/600/400" alt="Elegant reception area" />
+          <img src="https://picsum.photos/seed/2/600/400" alt="Private treatment room" />
+          <img src="https://picsum.photos/seed/3/600/400" alt="Stylish manicure station" />
+          <img src="https://picsum.photos/seed/4/600/400" alt="Professional makeup setup" />
+          <img src="https://picsum.photos/seed/5/600/400" alt="Relaxing lounge area" />
+          <img src="https://picsum.photos/seed/6/600/400" alt="Hair styling station" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Reviews -->
+    <section class="reviews" id="reviews">
+      <div class="container">
+        <div class="section-head">
+          <h2>What Clients Say</h2>
+          <p>Real experiences from the women who love GlowStudio.</p>
+        </div>
+        <div class="reviews-grid">
+          <blockquote class="review">
+            <p>“The facial left my skin feeling like silk. I’ve never looked better!”</p>
+            <footer>— Maya L., 28</footer>
+          </blockquote>
+          <blockquote class="review">
+            <p>“My wedding day makeup was flawless and lasted all night. Thank you!”</p>
+            <footer>— Priya K., 31</footer>
+          </blockquote>
+          <blockquote class="review">
+            <p>“The nail art is beyond stunning. I get compliments everywhere.”</p>
+            <footer>— Lena S., 24</footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- Booking Form -->
+    <section class="booking" id="booking">
+      <div class="container">
+        <div class="section-head">
+          <h2>Reserve Your Experience</h2>
+          <p>Fill the form below. Your request is saved locally for demo purposes.</p>
+        </div>
+        <form id="bookingForm" class="booking-form" novalidate>
+          <div class="form-group">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" name="name" required />
+          </div>
+          <div class="form-group">
+            <label for="email">Email address</label>
+            <input type="email" id="email" name="email" required />
+          </div>
+          <div class="form-group">
+            <label for="service">Service</label>
+            <select id="service" name="service" required>
+              <option value="">Choose…</option>
+              <option>Classic Facial</option>
+              <option>Bridal Makeup</option>
+              <option>Hair Styling</option>
+              <option>Gel Nail Art</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="date">Preferred Date</label>
+            <input type="date" id="date" name="date" required />
+          </div>
+          <button type="submit" class="btn btn-rose">Submit</button>
+          <p id="formMessage" class="form-message" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <p>&copy; <span id="year"></span> GlowStudio. All rights reserved.</p>
+        <nav aria-label="Footer">
+          <ul class="footer-links" role="list">
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#booking">Book</a></li>
+          </ul>
+        </nav>
+      </div>
+    </footer>
+
+    <script src="./js/app.js"></script>
+  </body>
 </html>
