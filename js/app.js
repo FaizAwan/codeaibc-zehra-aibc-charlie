@@ -1,39 +1,43 @@
 document.addEventListener('DOMContentLoaded', () => {
-  /* Mobile menu toggle */
+  // Set current year
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Mobile menu toggle
   const burger = document.querySelector('.burger');
   const mobileMenu = document.getElementById('mobileMenu');
   burger.addEventListener('click', () => {
-    const expanded = burger.getAttribute('aria-expanded') === 'true';
+    const expanded = burger.getAttribute('aria-expanded') === 'true' || false;
     burger.setAttribute('aria-expanded', !expanded);
-    mobileMenu.style.display = !expanded ? 'flex' : 'none';
+    mobileMenu.classList.toggle('show');
   });
 
-  /* Year in footer */
-  document.getElementById('year').textContent = new Date().getFullYear();
-
-  /* Booking form handling */
+  // Booking form handling
   const form = document.getElementById('bookingForm');
-  const messageEl = document.getElementById('formMessage');
-  form.addEventListener('submit', e => {
+  const message = document.getElementById('formMessage');
+
+  form.addEventListener('submit', (e) => {
     e.preventDefault();
-    if (!form.checkValidity()) {
-      form.reportValidity();
-      return;
-    }
     const data = {
-      name: form.name.value,
-      email: form.email.value,
+      name: form.name.value.trim(),
+      email: form.email.value.trim(),
       service: form.service.value,
       date: form.date.value
     };
-    try {
-      const stored = JSON.parse(localStorage.getItem('bookings') || '[]');
-      stored.push(data);
-      localStorage.setItem('bookings', JSON.stringify(stored));
-      messageEl.textContent = 'Your request has been saved locally.';
-      form.reset();
-    } catch (err) {
-      messageEl.textContent = 'Error saving your request. Please try again.';
+
+    // Simple validation
+    if (!data.name || !data.email || !data.service || !data.date) {
+      message.textContent = 'Please fill in all fields.';
+      message.style.color = '#c43b5d';
+      return;
     }
+
+    // Save to localStorage (demo only)
+    const bookings = JSON.parse(localStorage.getItem('bookings') || '[]');
+    bookings.push(data);
+    localStorage.setItem('bookings', JSON.stringify(bookings));
+
+    form.reset();
+    message.textContent = 'Thank you! Your request has been saved.';
+    message.style.color = 'green';
   });
 });
