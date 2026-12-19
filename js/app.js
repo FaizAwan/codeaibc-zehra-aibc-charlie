@@ -1,42 +1,39 @@
+// Mobile menu toggle
 document.addEventListener('DOMContentLoaded', () => {
-  // Set current year
-  document.getElementById('year').textContent = new Date().getFullYear();
-
-  // Mobile menu toggle
   const burger = document.querySelector('.burger');
   const mobileMenu = document.getElementById('mobileMenu');
   burger.addEventListener('click', () => {
-    const expanded = burger.getAttribute('aria-expanded') === 'true' || false;
+    const expanded = burger.getAttribute('aria-expanded') === 'true';
     burger.setAttribute('aria-expanded', !expanded);
     mobileMenu.style.display = expanded ? 'none' : 'flex';
   });
 
-  // Form handling with localStorage (demo only)
+  // Update year in footer
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Form handling
   const form = document.getElementById('bookingForm');
   const messageEl = document.getElementById('formMessage');
-
-  form.addEventListener('submit', e => {
+  form.addEventListener('submit', (e) => {
     e.preventDefault();
-    const name = form.name.value.trim();
-    const email = form.email.value.trim();
-    const service = form.service.value;
-    const date = form.date.value;
-
-    // Simple validation
-    if (!name || !email || !service || !date) {
-      messageEl.textContent = 'Please fill out all fields.';
-      messageEl.style.color = 'var(--color-rose)';
+    if (!form.checkValidity()) {
+      form.reportValidity();
       return;
     }
-
-    const booking = { name, email, service, date };
-    // Save to localStorage
-    const bookings = JSON.parse(localStorage.getItem('glowBookings') || '[]');
-    bookings.push(booking);
-    localStorage.setItem('glowBookings', JSON.stringify(bookings));
-
-    form.reset();
-    messageEl.textContent = 'Your request has been saved locally. We will contact you soon!';
-    messageEl.style.color = 'green';
+    const data = {
+      name: form.name.value.trim(),
+      email: form.email.value.trim(),
+      service: form.service.value,
+      date: form.date.value
+    };
+    try {
+      const bookings = JSON.parse(localStorage.getItem('bookings') || '[]');
+      bookings.push(data);
+      localStorage.setItem('bookings', JSON.stringify(bookings));
+      messageEl.textContent = 'Your request has been saved!';
+      form.reset();
+    } catch (err) {
+      messageEl.textContent = 'Error saving your request.';
+    }
   });
 });
