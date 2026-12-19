@@ -1,279 +1,409 @@
 <!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Nexora AI — Automate Your Business With Intelligent AI</title>
-    <meta name="description" content="Nexora AI is an intelligent automation platform for startups, agencies and enterprises. Deploy AI agents that handle support, sales and operations." />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        ink: 'var(--c-ink)',
-                        surface: 'var(--c-surface)',
-                        raised: 'var(--c-raised)',
-                        line: 'var(--c-line)',
-                        mist: 'var(--c-mist)',
-                        accent: 'var(--c-accent)',
-                        amber: 'var(--c-cta)'
-                    },
-                    fontFamily: {
-                        body: ['var(--font-body)'],
-                        display: ['var(--font-display)']
-                    }
-                }
-            }
-        };
-    </script>
-    <link rel="stylesheet" href="css/style.css" />
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>GlowStudio — Luxury Beauty Salon</title>
+<meta name="description" content="GlowStudio is a luxury beauty salon offering facials, styling, nails and bridal makeup. Book your glow today." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+/* Hallmark: tokens-first black/white/rose luxury editorial; no purple gradient; labels untracked; motion respects reduced-motion */
+/* Critique: serif display over quiet body face, one idea per screen, waivered none. */
+:root{
+  --c-bg:#0c0a0b;
+  --c-surface:#151113;
+  --c-raised:#1d1719;
+  --c-line:#2b2225;
+  --c-text:#f5eef0;
+  --c-muted:#b9a9ae;
+  --c-rose:#e8a0b4;
+  --c-rose-deep:#c96f8c;
+  --c-white:#ffffff;
+  --font-display:'Cormorant Garamond',serif;
+  --font-body:'Jost',system-ui,sans-serif;
+  --radius:4px;
+  --shadow:0 18px 50px rgba(0,0,0,.5);
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+html,body{overflow-x:clip;}
+body{margin:0;background:var(--c-bg);color:var(--c-text);font-family:var(--font-body);font-weight:300;line-height:1.6;}
+h1,h2,h3{font-family:var(--font-display);font-weight:600;overflow-wrap:break-word;min-width:0;margin:0;}
+img{max-width:100%;display:block;}
+a{color:inherit;}
+.container{max-width:1100px;margin-inline:auto;padding-inline:clamp(1.2rem,4vw,2.5rem);}
+section{padding-block:clamp(4rem,9vw,7rem);}
+.section-head{max-width:34rem;margin-bottom:clamp(2rem,5vw,3.5rem);}
+.section-head h2{font-size:clamp(2rem,4.5vw,3rem);line-height:1.1;}
+.section-head p{color:var(--c-muted);margin:.9rem 0 0;}
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:.7rem 1.8rem;border-radius:var(--radius);border:1px solid transparent;font-family:var(--font-body);font-size:.95rem;font-weight:500;letter-spacing:.02em;cursor:pointer;text-decoration:none;transition:transform var(--ease) .2s,background-color var(--ease) .2s,border-color var(--ease) .2s;}
+.btn-rose{background:var(--c-rose);color:#241016;}
+.btn-rose:hover{background:var(--c-rose-deep);transform:translateY(-2px);}
+.btn-outline{border-color:var(--c-line);color:var(--c-text);background:transparent;}
+.btn-outline:hover{border-color:var(--c-rose);color:var(--c-rose);}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid var(--c-rose);outline-offset:2px;}
+/* Navbar */
+.nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--c-bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--c-line);}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:70px;}
+.logo{font-family:var(--font-display);font-size:1.5rem;font-weight:700;text-decoration:none;color:var(--c-white);}
+.logo em{color:var(--c-rose);font-style:normal;}
+.nav-links{display:none;align-items:center;gap:2rem;list-style:none;margin:0;padding:0;}
+.nav-links a{text-decoration:none;color:var(--c-muted);font-size:.95rem;transition:color .2s;}
+.nav-links a:hover{color:var(--c-white);}
+.nav-cta{display:none;}
+.burger{width:46px;height:46px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;background:none;border:none;cursor:pointer;}
+.burger span{width:22px;height:1.5px;background:var(--c-text);transition:transform var(--ease) .25s,opacity .2s;}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(6.5px) rotate(45deg);}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0;}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg);}
+.mobile-menu{display:none;border-top:1px solid var(--c-line);background:var(--c-surface);}
+.mobile-menu.open{display:block;}
+.mobile-menu a{display:block;padding:1rem .5rem;color:var(--c-text);text-decoration:none;border-bottom:1px solid var(--c-line);}
+@media(min-width:820px){.nav-links{display:flex;}.nav-cta{display:inline-flex;}.burger{display:none;}.mobile-menu{display:none!important;}}
+/* Hero */
+.hero{position:relative;padding-block:clamp(5rem,12vw,9rem);text-align:center;overflow:clip;}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(560px 300px at 50% 0%,rgba(232,160,180,.14),transparent 70%);}
+.hero h1{font-size:clamp(2.8rem,8vw,5.2rem);line-height:1.05;color:var(--c-white);}
+.hero h1 em{font-style:italic;color:var(--c-rose);}
+.hero p{max-width:32rem;margin:1.4rem auto 0;color:var(--c-muted);font-size:1.1rem;}
+.hero-actions{margin-top:2.4rem;display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;}
+.hero-note{margin-top:1.2rem;font-size:.85rem;color:var(--c-muted);opacity:.7;}
+/* Services */
+.services-grid{display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));}
+.card{background:var(--c-surface);border:1px solid var(--c-line);border-radius:var(--radius);padding:2rem;transition:border-color var(--ease) .25s,transform var(--ease) .25s;}
+.card:hover{border-color:var(--c-rose);transform:translateY(-4px);}
+.card h3{font-size:1.5rem;color:var(--c-white);}
+.card .price{color:var(--c-rose);font-size:.95rem;margin-top:.3rem;}
+.card p{color:var(--c-muted);font-size:.95rem;margin:.7rem 0 0;}
+/* Gallery */
+.gallery{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));}
+.ph{aspect-ratio:4/5;border-radius:var(--radius);border:1px solid var(--c-line);display:flex;align-items:flex-end;position:relative;overflow:hidden;}
+.ph span{display:block;width:100%;padding:.8rem 1rem;font-size:.8rem;color:rgba(255,255,255,.85);background:linear-gradient(transparent,rgba(0,0,0,.55));}
+.ph-1{background:linear-gradient(135deg,#3a2129,#7d4a5c 55%,#e8a0b4);}
+.ph-2{background:linear-gradient(160deg,#1d1719,#4a3339 60%,#c96f8c);}
+.ph-3{background:linear-gradient(200deg,#241016,#8c5568 50%,#f5eef0);}
+.ph-4{background:linear-gradient(120deg,#151113,#5c3d47 55%,#e8a0b4);}
+.ph-5{background:linear-gradient(145deg,#2b2225,#96606f 60%,#f5eef0);}
+.ph-6{background:linear-gradient(175deg,#0c0a0b,#6e4450 50%,#c96f8c);}
+/* Reviews */
+.reviews{display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));}
+.review{background:var(--c-surface);border:1px solid var(--c-line);border-radius:var(--radius);padding:2rem;}
+.stars{color:var(--c-rose);letter-spacing:.2em;margin-bottom:.8rem;}
+.review blockquote{margin:0;font-size:1rem;color:var(--c-text);}
+.review figcaption{margin-top:1rem;font-size:.85rem;color:var(--c-muted);}
+/* Booking */
+.booking-wrap{display:grid;gap:2.5rem;grid-template-columns:1fr;align-items:start;}
+@media(min-width:880px){.booking-wrap{grid-template-columns:1fr 1fr;}}
+.booking-info h2{font-size:clamp(2rem,4.5vw,3rem);line-height:1.1;color:var(--c-white);}
+.booking-info p{color:var(--c-muted);margin-top:1rem;}
+.booking-info ul{list-style:none;padding:0;margin:1.5rem 0 0;display:grid;gap:.6rem;color:var(--c-muted);}
+.booking-info li::before{content:"—";color:var(--c-rose);margin-right:.6rem;}
+form{background:var(--c-surface);border:1px solid var(--c-line);border-radius:var(--radius);padding:clamp(1.5rem,3vw,2.2rem);display:grid;gap:1rem;}
+.field{display:grid;gap:.35rem;}
+label{font-size:.85rem;color:var(--c-muted);}
+input,select,textarea{width:100%;box-sizing:border-box;min-height:46px;background:var(--c-raised);border:1px solid var(--c-line);border-radius:var(--radius);color:var(--c-text);font-family:var(--font-body);font-size:.95rem;padding:.7rem .9rem;transition:border-color var(--ease) .2s;}
+textarea{min-height:90px;resize:vertical;}
+input:focus,select:focus,textarea:focus{border-color:var(--c-rose);}
+.status{min-height:1.2rem;font-size:.9rem;margin:0;}
+.status.err{color:#f19aa8;}
+.status.ok{color:var(--c-rose);}
+/* Footer */
+footer{border-top:1px solid var(--c-line);padding-block:3rem;}
+.foot-grid{display:grid;gap:2rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));font-size:.95rem;}
+.foot-grid h3{font-size:1.1rem;color:var(--c-white);margin-bottom:.6rem;}
+.foot-grid ul{list-style:none;padding:0;margin:0;display:grid;gap:.5rem;}
+.foot-grid a{color:var(--c-muted);text-decoration:none;}
+.foot-grid a:hover{color:var(--c-rose);}
+.copy{margin-top:2.5rem;font-size:.8rem;color:var(--c-muted);opacity:.7;text-align:center;}
+/* Reveal */
+.reveal{opacity:1;}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1!important;transform:none!important;}.card:hover,.btn-rose:hover{transform:none;}}
+</style>
 </head>
-<body class="bg-ink text-mist font-body antialiased">
+<body>
 
-    <!-- Navbar -->
-    <header class="fixed top-0 inset-x-0 z-50 nav-blur">
-        <div class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between">
-            <a href="#top" class="flex items-center gap-2.5 font-display font-semibold text-lg text-white">
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                    <rect x="2" y="2" width="20" height="20" rx="6" class="fill-accent/15"/>
-                    <path d="M8 15V9l4 4 4-4v6" stroke="var(--c-accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-                Nexora<span class="text-accent">AI</span>
-            </a>
-            <nav class="hidden md:flex items-center gap-8 text-sm" aria-label="Main">
-                <a class="nav-link" href="#features">Features</a>
-                <a class="nav-link" href="#how">How it works</a>
-                <a class="nav-link" href="#pricing">Pricing</a>
-                <a class="nav-link" href="#faq">FAQ</a>
-            </nav>
-            <div class="hidden md:flex items-center gap-3">
-                <a href="#pricing" class="text-sm text-mist/80 hover:text-white transition-colors">Sign in</a>
-                <a href="#cta" class="btn-cta">Get started</a>
-            </div>
-            <button id="menuBtn" class="md:hidden menu-btn" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu">
-                <span></span><span></span><span></span>
-            </button>
+<header class="nav">
+  <div class="container nav-inner">
+    <a class="logo" href="#top">Glow<em>Studio</em></a>
+    <nav aria-label="Main">
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-rose nav-cta" href="#book">Book now</a>
+    <button class="burger" id="menuBtn" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <nav aria-label="Mobile">
+      <a href="#home">Home</a>
+      <a href="#services">Services</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#book">Book now</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <div class="container reveal">
+      <h1>Glow like <em>never before</em></h1>
+      <p>Luxury facials, styling, nails and bridal artistry — crafted for you in the heart of the city.</p>
+      <div class="hero-actions">
+        <a class="btn btn-rose" href="#book">Book appointment</a>
+        <a class="btn btn-outline" href="#services">View services</a>
+      </div>
+      <p class="hero-note">Open daily 10am – 8pm. Walk-ins welcome, bookings preferred.</p>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2>Signature services</h2>
+        <p>Every treatment begins with a consultation and ends with a ritual you will want to repeat.</p>
+      </div>
+      <div class="services-grid">
+        <article class="card reveal">
+          <h3>Luxury facial</h3>
+          <p class="price">From $85</p>
+          <p>Deep cleanse, sculpting massage and a bespoke mask tailored to your skin.</p>
+        </article>
+        <article class="card reveal">
+          <h3>Hair styling</h3>
+          <p class="price">From $60</p>
+          <p>Cuts, colour and occasion styling by senior stylists trained in London and Milan.</p>
+        </article>
+        <article class="card reveal">
+          <h3>Nail artistry</h3>
+          <p class="price">From $40</p>
+          <p>Manicures, pedicures and hand-painted designs using long-wear gel systems.</p>
+        </article>
+        <article class="card reveal">
+          <h3>Bridal makeup</h3>
+          <p class="price">From $250</p>
+          <p>Full bridal party styling with trial session, luxury products and on-day touch-ups.</p>
+        </article>
+        <article class="card reveal">
+          <h3>Brow &amp; lash</h3>
+          <p class="price">From $35</p>
+          <p>Shaping, tinting and lifting for eyes that look awake before the coffee does.</p>
+        </article>
+        <article class="card reveal">
+          <h3>Body ritual</h3>
+          <p class="price">From $110</p>
+          <p>Full-body exfoliation and hydration massage in our candle-lit private suite.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section id="gallery">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2>The studio</h2>
+        <p>A glimpse inside GlowStudio. Replace these placeholders with your own salon photos.</p>
+      </div>
+      <div class="gallery">
+        <div class="ph ph-1 reveal" role="img" aria-label="Placeholder: salon interior photo"><span>Interior — replace with photo</span></div>
+        <div class="ph ph-2 reveal" role="img" aria-label="Placeholder: styling chair photo"><span>Styling chair — replace with photo</span></div>
+        <div class="ph ph-3 reveal" role="img" aria-label="Placeholder: facial suite photo"><span>Facial suite — replace with photo</span></div>
+        <div class="ph ph-4 reveal" role="img" aria-label="Placeholder: nail bar photo"><span>Nail bar — replace with photo</span></div>
+        <div class="ph ph-5 reveal" role="img" aria-label="Placeholder: product shelf photo"><span>Products — replace with photo</span></div>
+        <div class="ph ph-6 reveal" role="img" aria-label="Placeholder: bridal makeup photo"><span>Bridal — replace with photo</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section id="reviews">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2>Client love</h2>
+        <p>Sample reviews for the demo — connect real reviews before launch.</p>
+      </div>
+      <div class="reviews">
+        <figure class="review reveal">
+          <p class="stars" aria-label="5 out of 5 stars">★★★★★</p>
+          <blockquote>“The luxury facial is worth every penny. My skin has never looked this calm and even.”</blockquote>
+          <figcaption>Amira K.</figcaption>
+        </figure>
+        <figure class="review reveal">
+          <p class="stars" aria-label="5 out of 5 stars">★★★★★</p>
+          <blockquote>“They did my bridal makeup and the whole party's hair. Calm, professional, stunning results.”</blockquote>
+          <figcaption>Sofia R.</figcaption>
+        </figure>
+        <figure class="review reveal">
+          <p class="stars" aria-label="5 out of 5 stars">★★★★★</p>
+          <blockquote>“The studio feels like a small hotel spa. I book the body ritual every month now.”</blockquote>
+          <figcaption>Danielle P.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking -->
+  <section id="book">
+    <div class="container booking-wrap">
+      <div class="booking-info reveal">
+        <h2>Book your glow</h2>
+        <p>Choose a service, pick a time and we will confirm within one working hour.</p>
+        <ul>
+          <li>Free consultation with every first visit</li>
+          <li>Complimentary beverage and touch-up bar</li>
+          <li>Easy reschedule up to 24 hours before</li>
+        </ul>
+      </div>
+      <form id="bookingForm" class="reveal" novalidate>
+        <div class="field">
+          <label for="bkName">Full name</label>
+          <input id="bkName" name="name" type="text" autocomplete="name" required />
         </div>
-        <div id="mobileMenu" class="md:hidden hidden border-t border-line bg-surface">
-            <nav class="px-5 py-4 flex flex-col gap-1" aria-label="Mobile">
-                <a class="mob-link" href="#features">Features</a>
-                <a class="mob-link" href="#how">How it works</a>
-                <a class="mob-link" href="#pricing">Pricing</a>
-                <a class="mob-link" href="#faq">FAQ</a>
-                <a class="mob-link font-semibold text-white" href="#cta">Get started</a>
-            </nav>
+        <div class="field">
+          <label for="bkPhone">Phone</label>
+          <input id="bkPhone" name="phone" type="tel" autocomplete="tel" required />
         </div>
-    </header>
-
-    <main id="top">
-        <!-- Hero -->
-        <section class="relative pt-36 pb-20 md:pt-44 md:pb-28 overflow-hidden">
-            <div class="hero-glow" aria-hidden="true"></div>
-            <div class="max-w-6xl mx-auto px-5 grid md:grid-cols-2 gap-12 items-center">
-                <div class="reveal">
-                    <h1 class="font-display font-bold text-white leading-[1.08] text-[clamp(2.4rem,6vw,4rem)]">
-                        Automate your business with intelligent AI
-                    </h1>
-                    <p class="mt-5 text-lg text-mist/80 max-w-md">
-                        Deploy AI agents that answer customers, qualify leads and run your operations — trained on your own data, live in minutes.
-                    </p>
-                    <div class="mt-8 flex flex-wrap gap-3">
-                        <a href="#cta" class="btn-cta">Start free trial</a>
-                        <a href="#how" class="btn-ghost">Watch how it works</a>
-                    </div>
-                    <p class="mt-4 text-sm text-mist/50">No credit card required. 14-day trial on every plan.</p>
-                </div>
-                <div class="reveal product-card" aria-label="Product preview">
-                    <div class="flex items-center gap-2 px-4 py-3 border-b border-line text-xs text-mist/50">
-                        <span class="dot bg-red-400/70"></span>
-                        <span class="dot bg-amber/70"></span>
-                        <span class="dot bg-accent/70"></span>
-                        <span class="ml-2">nexora dashboard</span>
-                    </div>
-                    <div class="p-5 grid gap-3">
-                        <div class="stat-tile">
-                            <p class="text-xs text-mist/50">Conversations handled today</p>
-                            <p class="font-display text-2xl text-white"><span class="counter" data-to="1284">0</span></p>
-                        </div>
-                        <div class="grid grid-cols-2 gap-3">
-                            <div class="stat-tile">
-                                <p class="text-xs text-mist/50">Resolution rate</p>
-                                <p class="font-display text-2xl text-accent"><span class="counter" data-to="92">0</span>%</p>
-                            </div>
-                            <div class="stat-tile">
-                                <p class="text-xs text-mist/50">Avg. response</p>
-                                <p class="font-display text-2xl text-white">1.8s</p>
-                            </div>
-                        </div>
-                        <div class="stat-tile">
-                            <p class="text-xs text-mist/50 mb-2">Live activity</p>
-                            <div class="h-16 flex items-end gap-1" id="sparkline" aria-hidden="true"></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Features (bento) -->
-        <section id="features" class="py-20 md:py-28">
-            <div class="max-w-6xl mx-auto px-5">
-                <div class="max-w-xl reveal">
-                    <h2 class="font-display font-bold text-white text-[clamp(1.8rem,4vw,2.6rem)]">One platform, every workflow</h2>
-                    <p class="mt-4 text-mist/75">Everything your team needs to put AI to work across support, sales and back office.</p>
-                </div>
-                <div class="mt-12 grid gap-4 md:grid-cols-3">
-                    <article class="bento md:col-span-2 reveal">
-                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l3 6 6 1-4.5 4 1 6L12 17l-5.5 3 1-6L3 10l6-1z"/></svg>
-                        <h3 class="font-display text-xl text-white">Autonomous agents</h3>
-                        <p class="mt-2 text-mist/70">Agents that resolve tickets end to end — refunds, bookings, lookups — with human handoff when confidence drops.</p>
-                    </article>
-                    <article class="bento reveal">
-                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v6H4zM4 14h16v6H4z"/></svg>
-                        <h3 class="font-display text-xl text-white">Train on your data</h3>
-                        <p class="mt-2 text-mist/70">Upload docs, connect your site or sync a knowledge base. Answers stay grounded in your content.</p>
-                    </article>
-                    <article class="bento reveal">
-                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16" stroke="var(--c-accent)" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
-                        <h3 class="font-display text-xl text-white">120+ integrations</h3>
-                        <p class="mt-2 text-mist/70">Slack, HubSpot, Shopify, Stripe, Notion and more — plug agents into the tools you already run.</p>
-                    </article>
-                    <article class="bento md:col-span-2 reveal">
-                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V8l8-4 8 4v12" fill="none" stroke="var(--c-accent)" stroke-width="2" stroke-linejoin="round"/></svg>
-                        <h3 class="font-display text-xl text-white">Enterprise-grade security</h3>
-                        <p class="mt-2 text-mist/70">SOC 2 Type II, EU data residency, SSO and role-based access. Your data is never used to train shared models.</p>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <!-- How it works -->
-        <section id="how" class="py-20 md:py-28 border-t border-line">
-            <div class="max-w-6xl mx-auto px-5">
-                <h2 class="font-display font-bold text-white text-[clamp(1.8rem,4vw,2.6rem)] reveal">Live in three steps</h2>
-                <ol class="mt-12 grid gap-4 md:grid-cols-3">
-                    <li class="step reveal">
-                        <span class="step-num">1</span>
-                        <h3 class="font-display text-lg text-white">Connect your knowledge</h3>
-                        <p class="mt-2 text-mist/70">Point Nexora at your docs, website or help centre. It indexes everything in minutes.</p>
-                    </li>
-                    <li class="step reveal">
-                        <span class="step-num">2</span>
-                        <h3 class="font-display text-lg text-white">Choose your agents</h3>
-                        <p class="mt-2 text-mist/70">Pick from ready-made templates — support, lead qualification, scheduling — or build your own.</p>
-                    </li>
-                    <li class="step reveal">
-                        <span class="step-num">3</span>
-                        <h3 class="font-display text-lg text-white">Deploy and monitor</h3>
-                        <p class="mt-2 text-mist/70">Go live on chat, email or voice. Track resolution and revenue impact from one dashboard.</p>
-                    </li>
-                </ol>
-            </div>
-        </section>
-
-        <!-- Pricing -->
-        <section id="pricing" class="py-20 md:py-28 border-t border-line">
-            <div class="max-w-6xl mx-auto px-5">
-                <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 reveal">
-                    <div class="max-w-lg">
-                        <h2 class="font-display font-bold text-white text-[clamp(1.8rem,4vw,2.6rem)]">Simple, scalable pricing</h2>
-                        <p class="mt-4 text-mist/75">Start free. Upgrade when your agents start paying for themselves.</p>
-                    </div>
-                    <div class="flex items-center gap-3 text-sm" role="group" aria-label="Billing period">
-                        <span id="monthlyLabel" class="font-medium text-white">Monthly</span>
-                        <button id="billingToggle" class="billing-switch" role="switch" aria-checked="false" aria-label="Toggle yearly billing">
-                            <span class="billing-knob"></span>
-                        </button>
-                        <span id="yearlyLabel" class="text-mist/60">Yearly, save 20%</span>
-                    </div>
-                </div>
-                <div class="mt-12 grid gap-4 md:grid-cols-3" id="pricingGrid"></div>
-            </div>
-        </section>
-
-        <!-- Testimonials -->
-        <section class="py-20 md:py-28 border-t border-line">
-            <div class="max-w-6xl mx-auto px-5">
-                <h2 class="font-display font-bold text-white text-[clamp(1.8rem,4vw,2.6rem)] reveal">Teams shipping with Nexora</h2>
-                <div class="mt-12 grid gap-4 md:grid-cols-3">
-                    <figure class="bento reveal">
-                        <blockquote class="text-mist/85">"Our support queue dropped 60% in the first month. The agent handles refunds better than the macros we had before."</blockquote>
-                        <figcaption class="mt-4 text-sm text-mist/50">Dana Whitfield, Head of Support at Loopdesk</figcaption>
-                    </figure>
-                    <figure class="bento reveal">
-                        <blockquote class="text-mist/85">"We qualified 3x more trial signups without hiring. Setup genuinely took one afternoon."</blockquote>
-                        <figcaption class="mt-4 text-sm text-mist/50">Marcus Osei, Founder of Brightlane</figcaption>
-                    </figure>
-                    <figure class="bento reveal">
-                        <blockquote class="text-mist/85">"The audit logs and SSO made approvals easy. It is the first AI tool our security team signed off on."</blockquote>
-                        <figcaption class="mt-4 text-sm text-mist/50">Priya Raman, CTO at Northgate Logistics</figcaption>
-                    </figure>
-                </div>
-            </div>
-        </section>
-
-        <!-- FAQ -->
-        <section id="faq" class="py-20 md:py-28 border-t border-line">
-            <div class="max-w-3xl mx-auto px-5">
-                <h2 class="font-display font-bold text-white text-[clamp(1.8rem,4vw,2.6rem)] reveal">Frequently asked questions</h2>
-                <div class="mt-10" id="faqList"></div>
-            </div>
-        </section>
-
-        <!-- CTA -->
-        <section id="cta" class="py-20 md:py-28 border-t border-line">
-            <div class="max-w-3xl mx-auto px-5 text-center reveal">
-                <h2 class="font-display font-bold text-white text-[clamp(2rem,5vw,3rem)]">Put your busywork on autopilot</h2>
-                <p class="mt-5 text-mist/75 text-lg">Join the teams using Nexora to answer customers, qualify leads and run operations around the clock.</p>
-                <form id="trialForm" class="mt-8 flex flex-col sm:flex-row gap-3 max-w-md mx-auto" novalidate>
-                    <label class="sr-only" for="trialEmail">Work email</label>
-                    <input id="trialEmail" type="email" name="email" autocomplete="email" placeholder="Work email" class="input" required />
-                    <button type="submit" class="btn-cta whitespace-nowrap">Start free trial</button>
-                </form>
-                <p id="trialStatus" class="mt-3 text-sm min-h-6" role="status" aria-live="polite"></p>
-            </div>
-        </section>
-    </main>
-
-    <!-- Footer -->
-    <footer class="border-t border-line py-12">
-        <div class="max-w-6xl mx-auto px-5 grid gap-8 md:grid-cols-4 text-sm">
-            <div>
-                <p class="font-display font-semibold text-white text-lg">Nexora AI</p>
-                <p class="mt-2 text-mist/50">Intelligent automation for modern teams. Demo site — content is sample data.</p>
-            </div>
-            <nav aria-label="Product">
-                <p class="text-white mb-3">Product</p>
-                <ul class="space-y-2 text-mist/60">
-                    <li><a class="foot-link" href="#features">Features</a></li>
-                    <li><a class="foot-link" href="#pricing">Pricing</a></li>
-                    <li><a class="foot-link" href="#faq">FAQ</a></li>
-                </ul>
-            </nav>
-            <nav aria-label="Company">
-                <p class="text-white mb-3">Company</p>
-                <ul class="space-y-2 text-mist/60">
-                    <li><a class="foot-link" href="#top">About</a></li>
-                    <li><a class="foot-link" href="#top">Careers</a></li>
-                    <li><a class="foot-link" href="#top">Contact</a></li>
-                </ul>
-            </nav>
-            <nav aria-label="Legal">
-                <p class="text-white mb-3">Legal</p>
-                <ul class="space-y-2 text-mist/60">
-                    <li><a class="foot-link" href="#top">Privacy</a></li>
-                    <li><a class="foot-link" href="#top">Terms</a></li>
-                </ul>
-            </nav>
+        <div class="field">
+          <label for="bkService">Service</label>
+          <select id="bkService" name="service" required>
+            <option value="">Choose a service</option>
+            <option>Luxury facial</option>
+            <option>Hair styling</option>
+            <option>Nail artistry</option>
+            <option>Bridal makeup</option>
+            <option>Brow &amp; lash</option>
+            <option>Body ritual</option>
+          </select>
         </div>
-        <p class="max-w-6xl mx-auto px-5 mt-10 text-xs text-mist/40">© 2025 Nexora AI. All rights reserved.</p>
-    </footer>
+        <div class="field">
+          <label for="bkDate">Preferred date</label>
+          <input id="bkDate" name="date" type="date" required />
+        </div>
+        <div class="field">
+          <label for="bkNotes">Notes (optional)</label>
+          <textarea id="bkNotes" name="notes"></textarea>
+        </div>
+        <button class="btn btn-rose" type="submit">Request booking</button>
+        <p class="status" id="bkStatus" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+</main>
 
-    <script src="js/app.js"></script>
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <h3>GlowStudio</h3>
+        <p style="color:var(--c-muted);margin:0">12 Rose Lane, City Center<br />Mon–Sun, 10am – 8pm</p>
+      </div>
+      <div>
+        <h3>Visit</h3>
+        <ul>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#book">Book now</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <ul>
+          <li><a href="tel:+15551234567">+1 555 123 4567</a></li>
+          <li><a href="mailto:hello@glowstudio.example">hello@glowstudio.example</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="copy">© 2025 GlowStudio. Demo site — content is sample data.</p>
+  </div>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Mobile menu */
+  const menuBtn = document.getElementById('menuBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  menuBtn.addEventListener('click', () => {
+    const open = menuBtn.getAttribute('aria-expanded') === 'true';
+    menuBtn.setAttribute('aria-expanded', String(!open));
+    menuBtn.setAttribute('aria-label', open ? 'Open menu' : 'Close menu');
+    mobileMenu.classList.toggle('open', !open);
+  });
+  mobileMenu.addEventListener('click', e => {
+    if (e.target.tagName === 'A') {
+      menuBtn.setAttribute('aria-expanded', 'false');
+      mobileMenu.classList.remove('open');
+    }
+  });
+
+  /* Booking form — saves to localStorage (demo only) */
+  const form = document.getElementById('bookingForm');
+  const status = document.getElementById('bkStatus');
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const name = document.getElementById('bkName');
+    const phone = document.getElementById('bkPhone');
+    const service = document.getElementById('bkService');
+    const date = document.getElementById('bkDate');
+    status.classList.remove('ok', 'err');
+    if (!name.value.trim() || !phone.value.trim() || !service.value || !date.value) {
+      status.textContent = 'Please fill in name, phone, service and date.';
+      status.classList.add('err');
+      return;
+    }
+    if (date.value < new Date().toISOString().slice(0, 10)) {
+      status.textContent = 'Please choose today or a future date.';
+      status.classList.add('err');
+      date.focus();
+      return;
+    }
+    const booking = {
+      name: name.value.trim(), phone: phone.value.trim(),
+      service: service.value, date: date.value,
+      notes: document.getElementById('bkNotes').value.trim(),
+      created: new Date().toISOString()
+    };
+    try {
+      const all = JSON.parse(localStorage.getItem('glowstudio-bookings') || '[]');
+      all.push(booking);
+      localStorage.setItem('glowstudio-bookings', JSON.stringify(all));
+    } catch (err) {
+      status.textContent = 'Could not save locally. Please call us instead.';
+      status.classList.add('err');
+      return;
+    }
+    status.textContent = 'Thank you, ' + booking.name.split(' ')[0] + '! We will confirm your ' + booking.service.toLowerCase() + ' shortly. (Saved in this browser — demo.)';
+    status.classList.add('ok');
+    form.reset();
+  });
+
+  /* Scroll reveals */
+  const reveals = document.querySelectorAll('.reveal');
+  if (reduceMotion || !('IntersectionObserver' in window)) return;
+  reveals.forEach(el => { el.style.opacity = '0'; el.style.transform = 'translateY(24px)'; });
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (en.isIntersecting) {
+        en.target.style.transition = 'opacity .7s ' + getComputedStyle(document.documentElement).getPropertyValue('--ease') + ', transform .7s ' + getComputedStyle(document.documentElement).getPropertyValue('--ease');
+        en.target.style.opacity = '1';
+        en.target.style.transform = 'none';
+        io.unobserve(en.target);
+      }
+    });
+  }, { threshold: .15 });
+  reveals.forEach(el => io.observe(el));
+});
+</script>
 </body>
 </html>
