@@ -1,45 +1,42 @@
-/* Mobile menu toggle */
-const burger = document.querySelector('.burger');
-const mobileMenu = document.getElementById('mobileMenu');
+document.addEventListener('DOMContentLoaded', () => {
+  const burger = document.querySelector('.burger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  const yearEl = document.getElementById('year');
+  const bookingForm = document.getElementById('bookingForm');
+  const formMessage = document.getElementById('formMessage');
 
-burger.addEventListener('click', () => {
-  const expanded = burger.getAttribute('aria-expanded') === 'true';
-  burger.setAttribute('aria-expanded', !expanded);
-  mobileMenu.style.display = expanded ? 'none' : 'flex';
-});
+  // Mobile menu toggle
+  burger.addEventListener('click', () => {
+    const expanded = burger.getAttribute('aria-expanded') === 'true';
+    burger.setAttribute('aria-expanded', !expanded);
+    mobileMenu.style.display = expanded ? 'none' : 'flex';
+  });
 
-/* Set current year */
-document.getElementById('year').textContent = new Date().getFullYear();
+  // Footer year
+  yearEl.textContent = new Date().getFullYear();
 
-/* Booking form handling */
-const form = document.getElementById('bookingForm');
-const messageEl = document.getElementById('formMessage');
+  // Form validation and localStorage save
+  bookingForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    formMessage.textContent = '';
+    const formData = new FormData(bookingForm);
+    const data = Object.fromEntries(formData.entries());
 
-function showMessage(text, type) {
-  messageEl.textContent = text;
-  messageEl.className = `form-message ${type}`;
-  setTimeout(() => { messageEl.textContent = ''; messageEl.className = 'form-message'; }, 5000);
-}
+    // Basic validation
+    const missing = Object.entries(data).filter(([, v]) => !v);
+    if (missing.length) {
+      formMessage.textContent = 'Please fill out all fields.';
+      formMessage.style.color = '#dc3545';
+      return;
+    }
 
-form.addEventListener('submit', (e) => {
-  e.preventDefault();
+    // Save to localStorage (demo)
+    const bookings = JSON.parse(localStorage.getItem('bookings') || '[]');
+    bookings.push({ ...data, time: new Date().toISOString() });
+    localStorage.setItem('bookings', JSON.stringify(bookings));
 
-  // Simple validation
-  const name = form.name.value.trim();
-  const email = form.email.value.trim();
-  const service = form.service.value;
-  const date = form.date.value;
-
-  if (!name || !email || !service || !date) {
-    showMessage('Please complete all fields.', 'error');
-    return;
-  }
-
-  // Save to localStorage as demo data
-  const bookings = JSON.parse(localStorage.getItem('glowBookings') || '[]');
-  bookings.push({ name, email, service, date, id: Date.now() });
-  localStorage.setItem('glowBookings', JSON.stringify(bookings));
-
-  showMessage('Your request has been saved locally. We will contact you soon.', 'success');
-  form.reset();
+    bookingForm.reset();
+    formMessage.textContent = 'Your request has been saved.';
+    formMessage.style.color = '#28a745';
+  });
 });
