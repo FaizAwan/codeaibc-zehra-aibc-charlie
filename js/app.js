@@ -1,43 +1,30 @@
 document.addEventListener('DOMContentLoaded', () => {
-  // Set current year
-  document.getElementById('year').textContent = new Date().getFullYear();
-
-  // Mobile menu toggle
   const burger = document.querySelector('.burger');
   const mobileMenu = document.getElementById('mobileMenu');
-  burger.addEventListener('click', () => {
-    const expanded = burger.getAttribute('aria-expanded') === 'true' || false;
+  burger?.addEventListener('click', () => {
+    const expanded = burger.getAttribute('aria-expanded') === 'true';
     burger.setAttribute('aria-expanded', !expanded);
-    mobileMenu.classList.toggle('show');
+    mobileMenu.style.display = expanded ? 'none' : 'flex';
   });
 
-  // Booking form handling
   const form = document.getElementById('bookingForm');
-  const message = document.getElementById('formMessage');
-
-  form.addEventListener('submit', (e) => {
+  const messageEl = document.getElementById('formMessage');
+  form?.addEventListener('submit', (e) => {
     e.preventDefault();
-    const data = {
-      name: form.name.value.trim(),
-      email: form.email.value.trim(),
-      service: form.service.value,
-      date: form.date.value
-    };
-
-    // Simple validation
-    if (!data.name || !data.email || !data.service || !data.date) {
-      message.textContent = 'Please fill in all fields.';
-      message.style.color = '#c43b5d';
+    const formData = new FormData(form);
+    const entries = Object.fromEntries(formData.entries());
+    if (!entries.name || !entries.email || !entries.service || !entries.date) {
+      messageEl.textContent = 'Please fill all fields.';
+      messageEl.style.color = '#e91e63';
       return;
     }
-
-    // Save to localStorage (demo only)
-    const bookings = JSON.parse(localStorage.getItem('bookings') || '[]');
-    bookings.push(data);
-    localStorage.setItem('bookings', JSON.stringify(bookings));
-
+    const key = 'booking_' + Date.now();
+    localStorage.setItem(key, JSON.stringify(entries));
+    messageEl.textContent = 'Your request has been saved.';
+    messageEl.style.color = '#4caf50';
     form.reset();
-    message.textContent = 'Thank you! Your request has been saved.';
-    message.style.color = 'green';
   });
+
+  const yearEl = document.getElementById('year');
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
 });
