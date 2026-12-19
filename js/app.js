@@ -2,10 +2,20 @@
 document.addEventListener('DOMContentLoaded', () => {
   const burger = document.querySelector('.burger');
   const mobileMenu = document.getElementById('mobileMenu');
+
+  const setMenu = (open) => {
+    burger.setAttribute('aria-expanded', String(open));
+    mobileMenu.style.display = open ? 'flex' : 'none';
+  };
+
   burger.addEventListener('click', () => {
     const expanded = burger.getAttribute('aria-expanded') === 'true';
-    burger.setAttribute('aria-expanded', !expanded);
-    mobileMenu.style.display = expanded ? 'none' : 'flex';
+    setMenu(!expanded);
+  });
+
+  // Close the mobile menu when a link inside it is tapped
+  mobileMenu.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => setMenu(false));
   });
 
   // Update year in footer
