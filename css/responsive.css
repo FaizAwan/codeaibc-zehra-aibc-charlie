@@ -1,78 +1,115 @@
-/* responsive.css – mobile‑first breakpoints and adaptive layout adjustments */
+/* Responsive Styles for Phoenix Armour Site */
 
-:root {
-  --bp-sm: 480px;
-  --bp-md: 768px;
-  --bp-lg: 1024px;
-  --bp-xl: 1280px;
-}
+/* Mobile first – base styles already in style.css */
 
-/* Base layout adjustments */
-@media (min-width: var(--bp-sm)) {
+/* Small tablets (≥600px) */
+@media (min-width: 600px) {
   .container {
-    padding-left: 1rem;
-    padding-right: 1rem;
+    max-width: 540px;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
   }
-}
 
-@media (min-width: var(--bp-md)) {
+  .hero {
+    padding: 4rem 0;
+    text-align: left;
+  }
+
   .hero h1 {
-    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-size: clamp(2rem, 5vw, 3rem);
   }
-  .hero p {
-    max-width: 60ch;
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: flex-start;
   }
-  .nav-list {
-    flex-direction: row;
+
+  .nav-inner .nav-list {
+    display: flex;
     gap: 1rem;
   }
-  .nav-list > li > .nav-link {
-    padding: 0.5rem 0.75rem;
-  }
-  .burger {
+
+  .nav-inner .burger {
     display: none;
   }
+
   .mobile-nav {
-    display: none;
+    display: none !important;
   }
 }
 
-@media (max-width: calc(var(--bp-md) - 1px)) {
+/* Large tablets / small desktops (≥768px) */
+@media (min-width: 768px) {
+  .container {
+    max-width: 720px;
+  }
+
+  .section .split {
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+  }
+
+  .section .split > div {
+    flex: 1;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+
+  .hero {
+    padding: 6rem 0;
+  }
+}
+
+/* Desktops (≥992px) */
+@media (min-width: 992px) {
+  .container {
+    max-width: 960px;
+  }
+
   .hero h1 {
-    font-size: clamp(1.75rem, 7vw, 2.5rem);
+    font-size: clamp(2.5rem, 4vw, 3.5rem);
   }
+
   .hero p {
-    font-size: 0.95rem;
+    font-size: 1.125rem;
   }
-  .hero-actions a {
-    display: block;
-    margin-bottom: 0.5rem;
+
+  .nav-inner .nav-list {
+    gap: 2rem;
   }
-  .nav-list {
-    flex-direction: column;
-    display: none;
-  }
-  .nav-list[data-open="true"] {
-    display: flex;
-  }
-  .burger {
-    display: block;
+
+  .footer-grid {
+    gap: 3rem;
   }
 }
 
-/* Dropdown handling for mobile */
-@media (max-width: calc(var(--bp-md) - 1px)) {
-  .dropdown {
-    display: none;
-    flex-direction: column;
-    margin-top: 0.5rem;
-    background-color: var(--color-bg);
-    padding: 0.5rem 0;
+/* Large desktops (≥1200px) */
+@media (min-width: 1200px) {
+  .container {
+    max-width: 1140px;
   }
-  .dropdown li a {
-    padding: 0.4rem 1rem;
+
+  .hero {
+    padding: 8rem 0;
   }
-  .nav-link[data-dropdown][aria-expanded="true"] + .dropdown {
-    display: flex;
+
+  .section .split {
+    gap: 3rem;
+  }
+}
+
+/* Prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
   }
 }
