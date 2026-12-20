@@ -1,56 +1,73 @@
 /**
  * Navigation Enhancements
- * Handles dropdown toggles, mobile burger menu, and keyboard accessibility.
+ * Handles dropdown toggles, mobile menu, and keyboard accessibility.
+ * This script is loaded after the main.js file.
  */
-document.addEventListener('DOMContentLoaded', () => {
-  // Dropdown toggle buttons
-  const dropdownButtons = document.querySelectorAll('[data-dropdown]');
-  dropdownButtons.forEach((button) => {
-    const dropdown = button.nextElementSibling;
-    if (!dropdown) return;
 
-    // Click to toggle
-    button.addEventListener('click', (e) => {
-      const expanded = button.getAttribute('aria-expanded') === 'true';
-      button.setAttribute('aria-expanded', !expanded);
-      dropdown.style.display = expanded ? 'none' : 'block';
+(function () {
+  // Utility to close all open dropdowns
+  function closeAllDropdowns() {
+    document.querySelectorAll('[data-dropdown][aria-expanded="true"]').forEach((btn) => {
+      btn.setAttribute('aria-expanded', 'false');
+      const dropdown = btn.parentElement.querySelector('.dropdown');
+      if (dropdown) dropdown.setAttribute('hidden', '');
     });
+  }
 
-    // Close dropdown when clicking outside
-    document.addEventListener('click', (e) => {
-      if (!button.contains(e.target) && !dropdown.contains(e.target)) {
-        button.setAttribute('aria-expanded', 'false');
-        dropdown.style.display = 'none';
-      }
-    });
+  // Toggle a dropdown menu
+  function toggleDropdown(btn) {
+    const isOpen = btn.getAttribute('aria-expanded') === 'true';
+    if (isOpen) {
+      btn.setAttribute('aria-expanded', 'false');
+      const dropdown = btn.parentElement.querySelector('.dropdown');
+      if (dropdown) dropdown.setAttribute('hidden', '');
+    } else {
+      closeAllDropdowns();
+      btn.setAttribute('aria-expanded', 'true');
+      const dropdown = btn.parentElement.querySelector('.dropdown');
+      if (dropdown) dropdown.removeAttribute('hidden');
+    }
+  }
 
-    // Keyboard navigation (Enter / Space)
-    button.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        button.click();
-      }
+  // Click handler for dropdown buttons
+  document.querySelectorAll('[data-dropdown]').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      toggleDropdown(btn);
     });
   });
 
-  // Mobile burger menu
+  // Close dropdowns when clicking outside
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('[data-dropdown]') && !e.target.closest('.dropdown')) {
+      closeAllDropdowns();
+    }
+  });
+
+  // Keyboard navigation for dropdowns
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      closeAllDropdowns();
+    }
+  });
+
+  // Mobile navigation toggle
   const burger = document.querySelector('.burger');
   const mobileNav = document.getElementById('mobileNav');
-  if (burger && mobileNav) {
-    const toggleMenu = () => {
-      const expanded = burger.getAttribute('aria-expanded') === 'true';
-      burger.setAttribute('aria-expanded', !expanded);
-      mobileNav.style.display = expanded ? 'none' : 'block';
-    };
 
-    burger.addEventListener('click', toggleMenu);
+  if (burger && mobileNav) {
+    burger.addEventListener('click', () => {
+      const expanded = burger.getAttribute('aria-expanded') === 'true';
+      burger.setAttribute('aria-expanded', String(!expanded));
+      mobileNav.toggleAttribute('hidden');
+    });
 
     // Close mobile menu when a link is clicked
     mobileNav.querySelectorAll('a').forEach((link) => {
       link.addEventListener('click', () => {
         burger.setAttribute('aria-expanded', 'false');
-        mobileNav.style.display = 'none';
+        mobileNav.setAttribute('hidden', '');
       });
     });
   }
-});
+})();
