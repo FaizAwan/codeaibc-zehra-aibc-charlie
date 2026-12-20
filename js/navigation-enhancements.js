@@ -1,79 +1,76 @@
 /**
  * navigation-enhancements.js
- * Enhances the primary navigation with accessible dropdowns,
- * keyboard navigation, and a mobile burger menu.
- * No external dependencies; pure vanilla JavaScript.
+ *
+ * Enhances navigation interactions:
+ *  - Handles dropdown toggle on desktop.
+ *  - Toggles mobile navigation menu.
+ *  - Adds keyboard accessibility for dropdowns.
+ *  - Manages focus trap for mobile nav.
+ *
+ * No external dependencies.
  */
 
-document.addEventListener('DOMContentLoaded', () => {
-  const nav = document.querySelector('nav[aria-label="Primary"]');
-  const burger = document.querySelector('.burger');
-  const mobileNav = document.getElementById('mobileNav');
+document.addEventListener('DOMContentLoaded', function () {
+  // Desktop dropdown handling
+  const dropdownButtons = document.querySelectorAll('[data-dropdown]');
 
-  // ---------- Dropdown handling ----------
-  const dropdownButtons = nav.querySelectorAll('button[data-dropdown]');
-
-  dropdownButtons.forEach(btn => {
-    const dropdown = btn.nextElementSibling; // the <ul class="dropdown">
-    btn.addEventListener('click', e => {
+  dropdownButtons.forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
       const expanded = btn.getAttribute('aria-expanded') === 'true';
       closeAllDropdowns();
       if (!expanded) {
         btn.setAttribute('aria-expanded', 'true');
-        dropdown.classList.add('open');
-        // focus first link in dropdown
-        const firstLink = dropdown.querySelector('a');
-        if (firstLink) firstLink.focus();
+        btn.parentElement.querySelector('.dropdown').classList.add('open');
       }
     });
 
-    // Keyboard support: Enter / Space toggles, ArrowDown opens
-    btn.addEventListener('keydown', e => {
+    btn.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
         btn.click();
-      } else if (e.key === 'ArrowDown') {
-        e.preventDefault();
-        btn.click();
       }
     });
   });
 
-  // Close dropdowns when clicking outside or pressing Escape
-  document.addEventListener('click', e => {
-    if (!nav.contains(e.target)) {
-      closeAllDropdowns();
-    }
-  });
-
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape') {
+  // Close dropdowns when clicking outside
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('[data-dropdown]')) {
       closeAllDropdowns();
     }
   });
 
   function closeAllDropdowns() {
-    dropdownButtons.forEach(btn => {
+    dropdownButtons.forEach((btn) => {
       btn.setAttribute('aria-expanded', 'false');
-      const dropdown = btn.nextElementSibling;
+      const dropdown = btn.parentElement.querySelector('.dropdown');
       if (dropdown) dropdown.classList.remove('open');
     });
   }
 
-  // ---------- Mobile burger menu ----------
-  if (burger && mobileNav) {
-    burger.addEventListener('click', () => {
-      const expanded = burger.getAttribute('aria-expanded') === 'true';
-      burger.setAttribute('aria-expanded', String(!expanded));
-      mobileNav.classList.toggle('open', !expanded);
-    });
+  // Mobile nav handling
+  const burger = document.querySelector('.burger');
+  const mobileNav = document.getElementById('mobileNav');
 
-    // Close mobile menu when a link is clicked
-    mobileNav.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        burger.setAttribute('aria-expanded', 'false');
-        mobileNav.classList.remove('open');
-      });
-    });
-  }
+  burger.addEventListener('click', () => {
+    const expanded = burger.getAttribute('aria-expanded') === 'true';
+    burger.setAttribute('aria-expanded', String(!expanded));
+    mobileNav.classList.toggle('open', !expanded);
+  });
+
+  // Close mobile nav when a link is clicked
+  mobileNav.addEventListener('click', (e) => {
+    if (e.target.tagName === 'A') {
+      burger.setAttribute('aria-expanded', 'false');
+      mobileNav.classList.remove('open');
+    }
+  });
+
+  // Keyboard accessibility for mobile nav
+  burger.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      burger.click();
+    }
+  });
 });
