@@ -1,104 +1,79 @@
 /**
- * Navigation enhancements for Phoenix Armour website.
- * Adds keyboard accessibility, focus management, and
- * smooth scrolling for in-page anchors.
- * Uses no external dependencies.
+ * navigation-enhancements.js
+ * Enhances the primary navigation with accessible dropdowns,
+ * keyboard navigation, and a mobile burger menu.
+ * No external dependencies; pure vanilla JavaScript.
  */
 
-(() => {
-  const navLinks = document.querySelectorAll('nav a, .mobile-nav a');
-  const dropdownButtons = document.querySelectorAll('[data-dropdown]');
-
-  /* -------------------- Keyboard navigation -------------------- */
-
-  // Allow tabbing into dropdowns and open with Enter/Space
-  dropdownButtons.forEach(button => {
-    button.setAttribute('tabindex', '0');
-    button.addEventListener('keydown', e => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        toggleDropdown(button);
-      }
-    });
-  });
-
-  // Close dropdown when focus leaves
-  document.addEventListener('focusin', e => {
-    dropdownButtons.forEach(btn => {
-      const open = btn.getAttribute('aria-expanded') === 'true';
-      if (open && !btn.contains(e.target)) {
-        closeDropdown(btn);
-      }
-    });
-  });
-
-  /* -------------------- Dropdown handling -------------------- */
-
-  function toggleDropdown(button) {
-    const isOpen = button.getAttribute('aria-expanded') === 'true';
-    if (isOpen) {
-      closeDropdown(button);
-    } else {
-      openDropdown(button);
-    }
-  }
-
-  function openDropdown(button) {
-    button.setAttribute('aria-expanded', 'true');
-    const dropdown = button.nextElementSibling;
-    if (dropdown && dropdown.classList.contains('dropdown')) {
-      dropdown.style.display = 'block';
-      // Focus first link inside dropdown for accessibility
-      const firstLink = dropdown.querySelector('a');
-      if (firstLink) firstLink.focus();
-    }
-  }
-
-  function closeDropdown(button) {
-    button.setAttribute('aria-expanded', 'false');
-    const dropdown = button.nextElementSibling;
-    if (dropdown && dropdown.classList.contains('dropdown')) {
-      dropdown.style.display = 'none';
-    }
-  }
-
-  /* -------------------- Smooth scroll -------------------- */
-
-  navLinks.forEach(link => {
-    link.addEventListener('click', e => {
-      const href = link.getAttribute('href');
-      if (href && href.startsWith('#')) {
-        e.preventDefault();
-        const target = document.querySelector(href);
-        if (target) {
-          target.scrollIntoView({ behavior: 'smooth' });
-          history.pushState(null, '', href);
-        }
-      }
-    });
-  });
-
-  /* -------------------- Burger menu -------------------- */
-
+document.addEventListener('DOMContentLoaded', () => {
+  const nav = document.querySelector('nav[aria-label="Primary"]');
   const burger = document.querySelector('.burger');
   const mobileNav = document.getElementById('mobileNav');
 
+  // ---------- Dropdown handling ----------
+  const dropdownButtons = nav.querySelectorAll('button[data-dropdown]');
+
+  dropdownButtons.forEach(btn => {
+    const dropdown = btn.nextElementSibling; // the <ul class="dropdown">
+    btn.addEventListener('click', e => {
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      closeAllDropdowns();
+      if (!expanded) {
+        btn.setAttribute('aria-expanded', 'true');
+        dropdown.classList.add('open');
+        // focus first link in dropdown
+        const firstLink = dropdown.querySelector('a');
+        if (firstLink) firstLink.focus();
+      }
+    });
+
+    // Keyboard support: Enter / Space toggles, ArrowDown opens
+    btn.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        btn.click();
+      } else if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        btn.click();
+      }
+    });
+  });
+
+  // Close dropdowns when clicking outside or pressing Escape
+  document.addEventListener('click', e => {
+    if (!nav.contains(e.target)) {
+      closeAllDropdowns();
+    }
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      closeAllDropdowns();
+    }
+  });
+
+  function closeAllDropdowns() {
+    dropdownButtons.forEach(btn => {
+      btn.setAttribute('aria-expanded', 'false');
+      const dropdown = btn.nextElementSibling;
+      if (dropdown) dropdown.classList.remove('open');
+    });
+  }
+
+  // ---------- Mobile burger menu ----------
   if (burger && mobileNav) {
     burger.addEventListener('click', () => {
       const expanded = burger.getAttribute('aria-expanded') === 'true';
       burger.setAttribute('aria-expanded', String(!expanded));
-      mobileNav.style.display = expanded ? 'none' : 'block';
-      mobileNav.setAttribute('aria-hidden', String(expanded));
+      mobileNav.classList.toggle('open', !expanded);
     });
 
-    // Close mobile nav when clicking a link
-    const mobileLinks = mobileNav.querySelectorAll('a');
-    mobileLinks.forEach(link => {
+    // Close mobile menu when a link is clicked
+    mobileNav.querySelectorAll('a').forEach(link => {
       link.addEventListener('click', () => {
         burger.setAttribute('aria-expanded', 'false');
-        mobileNav.style.display = 'none';
-        mobileNav.setAttribute('aria-hidden', 'true');
+        mobileNav.classList.remove('open');
       });
     });
   }
-})();
+});
