@@ -1,204 +1,256 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>GlowStudio — Luxury Beauty Salon</title>
-    <meta
-      name="description"
-      content="GlowStudio is a luxury beauty salon offering facials, styling, nails and bridal makeup. Book your glow today."
-    />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@300;400;500;600&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="./css/style.css" />
-  </head>
-  <body>
-    <!-- Navigation -->
-    <nav class="nav" aria-label="Primary">
-      <div class="container nav-inner">
-        <a href="#hero" class="logo">Glow<em>Studio</em></a>
-        <ul class="nav-links" role="list">
-          <li><a href="#services">Services</a></li>
-          <li><a href="#gallery">Gallery</a></li>
-          <li><a href="#reviews">Reviews</a></li>
-          <li><a href="#booking">Book</a></li>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phoenix Armour (Pvt.) Ltd. — Cash Management & Corporate Security Services</title>
+  <meta name="description" content="Phoenix Armour (Pvt.) Ltd. delivers professional cash-in-transit, cash management, vaulting and electronic security solutions for corporate clients across Pakistan." />
+  <link rel="canonical" href="./index.html" />
+  <meta property="og:title" content="Phoenix Armour (Pvt.) Ltd." />
+  <meta property="og:description" content="Security built on trust. Service built on experience." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+  <link rel="stylesheet" href="./css/responsive.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="./index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">PA</span>
+        <span class="brand-name">Phoenix Armour<small>Private Limited</small></span>
+      </a>
+      <nav aria-label="Primary">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="./index.html">Home</a></li>
+          <li>
+            <button class="nav-link" data-dropdown aria-expanded="false" aria-haspopup="true">About <i class="bi bi-chevron-down chev" aria-hidden="true"></i></button>
+            <ul class="dropdown">
+              <li><a href="./about.html">About Phoenix Armour</a></li>
+              <li><a href="./leadership.html">Leadership &amp; Management</a></li>
+              <li><a href="./network.html">Our Network</a></li>
+              <li><a href="./faq.html">Frequently Asked Questions</a></li>
+            </ul>
+          </li>
+          <li>
+            <button class="nav-link" data-dropdown aria-expanded="false" aria-haspopup="true">Services <i class="bi bi-chevron-down chev" aria-hidden="true"></i></button>
+            <ul class="dropdown">
+              <li><a href="./services.html">All Services</a></li>
+              <li><a href="./cash-in-transit.html">Cash-in-Transit</a></li>
+              <li><a href="./cash-management.html">Cash Management</a></li>
+              <li><a href="./safekeeping.html">Vault &amp; Safekeeping</a></li>
+              <li><a href="./electronic-security.html">Electronic Security</a></li>
+            </ul>
+          </li>
+          <li><a class="nav-link" href="./industries.html">Industries</a></li>
+          <li><a class="nav-link" href="./news.html">News &amp; Insights</a></li>
+          <li><a class="nav-link" href="./careers.html">Careers</a></li>
         </ul>
-        <a href="#booking" class="btn btn-rose nav-cta">Book Now</a>
-        <button class="burger" aria-label="Menu" aria-expanded="false">
-          <span></span><span></span><span></span>
-        </button>
-      </div>
-      <div class="mobile-menu" id="mobileMenu">
-        <a href="#services">Services</a>
-        <a href="#gallery">Gallery</a>
-        <a href="#reviews">Reviews</a>
-        <a href="#booking">Book</a>
-      </div>
-    </nav>
+      </nav>
+      <a href="./contact.html" class="btn btn-gold">Contact Us</a>
+      <button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav"><i class="bi bi-list" aria-hidden="true"></i></button>
+    </div>
+    <div class="container mobile-nav" id="mobileNav">
+      <ul>
+        <li><a href="./index.html">Home</a></li>
+        <li class="group-label">About</li>
+        <li><a href="./about.html">About Phoenix Armour</a></li>
+        <li><a href="./leadership.html">Leadership &amp; Management</a></li>
+        <li><a href="./network.html">Our Network</a></li>
+        <li><a href="./faq.html">FAQ</a></li>
+        <li class="group-label">Services</li>
+        <li><a href="./services.html">All Services</a></li>
+        <li><a href="./cash-in-transit.html">Cash-in-Transit</a></li>
+        <li><a href="./cash-management.html">Cash Management</a></li>
+        <li><a href="./safekeeping.html">Vault &amp; Safekeeping</a></li>
+        <li><a href="./electronic-security.html">Electronic Security</a></li>
+        <li><a href="./industries.html">Industries We Serve</a></li>
+        <li><a href="./news.html">News &amp; Insights</a></li>
+        <li><a href="./careers.html">Careers</a></li>
+        <li><a href="./contact.html">Contact Us</a></li>
+        <li><a href="./consultation.html">Request a Consultation</a></li>
+      </ul>
+    </div>
+  </header>
 
-    <!-- Hero -->
-    <section class="hero" id="hero">
+  <main>
+    <section class="hero">
       <div class="container">
-        <h1>Reveal Your <em>Radiance</em></h1>
-        <p>Indulge in premium facial, hair, nail and bridal makeup experiences crafted just for you.</p>
+        <h1>Security built on <span class="accent">trust</span>. Service built on experience.</h1>
+        <p>Delivering professional cash management, secure transportation and corporate security solutions through experience, reliability and service excellence.</p>
         <div class="hero-actions">
-          <a href="#services" class="btn btn-outline">Our Services</a>
-          <a href="#booking" class="btn btn-rose">Book Now</a>
+          <a href="./services.html" class="btn btn-gold">Explore Our Services</a>
+          <a href="./contact.html" class="btn btn-outline-light">Contact Our Team</a>
         </div>
-        <p class="hero-note">*All treatments follow strict hygiene standards.</p>
+        <p class="hero-note hero-meta">Head office: P &amp; O Plaza, I.I. Chundrigar Road, Karachi — the corporate heart of Pakistan's financial sector.</p>
       </div>
     </section>
 
-    <!-- Services -->
-    <section class="services" id="services">
+    <section class="section">
       <div class="container">
-        <div class="section-head">
-          <h2>Signature Services</h2>
-          <p>Luxury treatments designed to refresh, renew, and reveal your natural glow.</p>
+        <div class="section-head reveal">
+          <h2>A corporate services partner, not just a vendor</h2>
+          <p>Phoenix Armour (Pvt.) Ltd. provides specialist cash and security services to banks, financial institutions and corporate organisations.</p>
         </div>
-        <div class="services-grid">
-          <div class="card">
-            <h3>Classic Facial</h3>
-            <p>A soothing cleanse, exfoliation, and mask to rejuvenate skin.</p>
-            <p class="price">From $85</p>
+        <div class="split">
+          <div class="reveal">
+            <p>Headquartered on I.I. Chundrigar Road in Karachi, Phoenix Armour serves business customers that require disciplined, professional handling of cash and physical security. Our approach combines trained personnel, structured procedures and close coordination with each client's own controls.</p>
+            <p>Every engagement begins with understanding the customer's operating environment, then agreeing clear service standards before operations begin. This is how we work with banking and corporate customers day after day.</p>
+            <p><a href="./about.html" class="btn btn-outline">Learn about our company</a></p>
           </div>
-          <div class="card">
-            <h3>Bridal Makeup</h3>
-            <p>Tailored look that lasts all day, with a trial session included.</p>
-            <p class="price">From $250</p>
-          </div>
-          <div class="card">
-            <h3>Hair Styling</h3>
-            <p>Cut, color, and style using premium products for lasting shine.</p>
-            <p class="price">From $120</p>
-          </div>
-          <div class="card">
-            <h3>Gel Nail Art</h3>
-            <p>Long‑lasting gel polish with custom designs.</p>
-            <p class="price">From $45</p>
-          </div>
+          <div class="visual-placeholder reveal" role="img" aria-label="Placeholder for official corporate photography — replace with approved brand imagery">Official corporate photography to be supplied by the company</div>
         </div>
       </div>
     </section>
 
-    <!-- Gallery -->
-    <section class="gallery" id="gallery">
+    <section class="section section--navy">
       <div class="container">
-        <div class="section-head">
-          <h2>Our Studio</h2>
-          <p>Step inside our elegant space where beauty meets comfort.</p>
+        <div class="section-head reveal">
+          <h2>Our business at a glance</h2>
+          <p>Only currently approved, verifiable company information is published on this website.</p>
         </div>
-        <div class="gallery-grid">
-          <img src="https://picsum.photos/seed/1/600/400" alt="Elegant reception area" loading="lazy" />
-          <img src="https://picsum.photos/seed/2/600/400" alt="Private treatment room" loading="lazy" />
-          <img src="https://picsum.photos/seed/3/600/400" alt="Stylish manicure station" loading="lazy" />
-          <img src="https://picsum.photos/seed/4/600/400" alt="Professional makeup setup" loading="lazy" />
-          <img src="https://picsum.photos/seed/5/600/400" alt="Relaxing lounge area" loading="lazy" />
-          <img src="https://picsum.photos/seed/6/600/400" alt="Hair styling station" loading="lazy" />
+        <div class="stats reveal">
+          <div class="stat"><strong>Est.</strong><span>An established Pakistani private limited company</span></div>
+          <div class="stat"><strong>4</strong><span>Core service divisions</span></div>
+          <div class="stat"><strong>Karachi</strong><span>Head office on I.I. Chundrigar Road</span></div>
+          <div class="stat"><strong>Corporate</strong><span>Client focus: banks, DFIs and businesses</span></div>
         </div>
       </div>
     </section>
 
-    <!-- Video Showcase -->
-    <section class="video" id="video">
+    <section class="section section--surface">
       <div class="container">
-        <div class="section-head">
-          <h2>Experience the Glow</h2>
-          <p>Watch our studio in motion and see why clients choose us.</p>
+        <div class="section-head reveal">
+          <h2>Business divisions</h2>
+          <p>Each division is presented in detail on its own page.</p>
         </div>
-        <div class="video-wrapper">
-          <video
-            controls
-            preload="metadata"
-            aria-label="Video tour of GlowStudio"
-            class="video-player"
-          >
-            <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4" />
-            Your browser does not support the video tag.
-          </video>
+        <div class="grid grid--4">
+          <article class="card card--gold-top reveal">
+            <span class="icon"><i class="bi bi-truck" aria-hidden="true"></i></span>
+            <h3>Cash-in-Transit</h3>
+            <p>Secure collection and delivery of cash between your premises, branches and cash centres.</p>
+            <a class="card-link" href="./cash-in-transit.html">Learn more</a>
+          </article>
+          <article class="card card--gold-top reveal">
+            <span class="icon"><i class="bi bi-cash-stack" aria-hidden="true"></i></span>
+            <h3>Cash Management</h3>
+            <p>Counting, sorting, reconciliation and reporting services that keep your cash cycle under control.</p>
+            <a class="card-link" href="./cash-management.html">Learn more</a>
+          </article>
+          <article class="card card--gold-top reveal">
+            <span class="icon"><i class="bi bi-shield-lock" aria-hidden="true"></i></span>
+            <h3>Vault &amp; Safekeeping</h3>
+            <p>Professional storage and custody arrangements for cash and valuable business assets.</p>
+            <a class="card-link" href="./safekeeping.html">Learn more</a>
+          </article>
+          <article class="card card--gold-top reveal">
+            <span class="icon"><i class="bi bi-cctv" aria-hidden="true"></i></span>
+            <h3>Electronic Security</h3>
+            <p>Alarm systems, CCTV surveillance and access control for corporate facilities.</p>
+            <a class="card-link" href="./electronic-security.html">Learn more</a>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- Reviews -->
-    <section class="reviews" id="reviews">
+    <section class="section">
       <div class="container">
-        <div class="section-head">
-          <h2>What Clients Say</h2>
-          <p>Real experiences from the women who love GlowStudio.</p>
+        <div class="section-head reveal">
+          <h2>Why Phoenix Armour?</h2>
         </div>
-        <div class="reviews-grid">
-          <blockquote class="review">
-            <p>“The facial left my skin feeling like silk. I’ve never looked better!”</p>
-            <footer>— Maya L., 28</footer>
-          </blockquote>
-          <blockquote class="review">
-            <p>“My wedding day makeup was flawless and lasted all night. Thank you!”</p>
-            <footer>— Priya K., 31</footer>
-          </blockquote>
-          <blockquote class="review">
-            <p>“The nail art is beyond stunning. I get compliments everywhere.”</p>
-            <footer>— Lena S., 24</footer>
-          </blockquote>
+        <div class="grid grid--3">
+          <div class="card reveal"><span class="icon"><i class="bi bi-award" aria-hidden="true"></i></span><h3>Established experience</h3><p>An established business history serving Pakistan's corporate and financial community.</p></div>
+          <div class="card reveal"><span class="icon"><i class="bi bi-people" aria-hidden="true"></i></span><h3>Professional standards</h3><p>Trained personnel and documented procedures behind every service delivery.</p></div>
+          <div class="card reveal"><span class="icon"><i class="bi bi-geo-alt" aria-hidden="true"></i></span><h3>Nationwide presence</h3><p>A business network designed to serve customers across Pakistan.</p></div>
+          <div class="card reveal"><span class="icon"><i class="bi bi-briefcase" aria-hidden="true"></i></span><h3>Corporate client focus</h3><p>Services structured around the requirements of banks, DFIs and corporate organisations.</p></div>
+          <div class="card reveal"><span class="icon"><i class="bi bi-arrow-repeat" aria-hidden="true"></i></span><h3>Service reliability</h3><p>Consistency and dependability are the basis of long-term client relationships.</p></div>
+          <div class="card reveal"><span class="icon"><i class="bi bi-headset" aria-hidden="true"></i></span><h3>Customer support</h3><p>A dedicated point of contact for every corporate engagement.</p></div>
         </div>
       </div>
     </section>
 
-    <!-- Booking Form -->
-    <section class="booking" id="booking">
+    <section class="section section--surface">
       <div class="container">
-        <div class="section-head">
-          <h2>Reserve Your Experience</h2>
-          <p>Fill the form below. Your request is saved locally for demo purposes.</p>
+        <div class="section-head reveal">
+          <h2>Industries we serve</h2>
+          <p>Our services are designed for business customers with professional cash and security requirements.</p>
         </div>
-        <form id="bookingForm" class="booking-form" novalidate>
-          <div class="form-group">
-            <label for="name">Full Name</label>
-            <input type="text" id="name" name="name" required />
-          </div>
-          <div class="form-group">
-            <label for="email">Email address</label>
-            <input type="email" id="email" name="email" required />
-          </div>
-          <div class="form-group">
-            <label for="service">Service</label>
-            <select id="service" name="service" required>
-              <option value="">Choose…</option>
-              <option>Classic Facial</option>
-              <option>Bridal Makeup</option>
-              <option>Hair Styling</option>
-              <option>Gel Nail Art</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label for="date">Preferred Date</label>
-            <input type="date" id="date" name="date" required />
-          </div>
-          <button type="submit" class="btn btn-rose">Submit</button>
-          <p id="formMessage" class="form-message" aria-live="polite"></p>
-        </form>
+        <div class="grid grid--3">
+          <div class="card reveal"><span class="icon"><i class="bi bi-bank" aria-hidden="true"></i></span><h3>Banking &amp; financial institutions</h3><p>Branch cash logistics, vaulting and monitoring aligned to banking controls.</p><a class="card-link" href="./industries.html">Learn more</a></div>
+          <div class="card reveal"><span class="icon"><i class="bi bi-graph-up-arrow" aria-hidden="true"></i></span><h3>Development finance institutions</h3><p>Dependable service standards for DFIs and their field operations.</p><a class="card-link" href="./industries.html">Learn more</a></div>
+          <div class="card reveal"><span class="icon"><i class="bi bi-globe2" aria-hidden="true"></i></span><h3>Multinational companies</h3><p>Professional security support for multinational operations in Pakistan.</p><a class="card-link" href="./industries.html">Learn more</a></div>
+          <div class="card reveal"><span class="icon"><i class="bi bi-building" aria-hidden="true"></i></span><h3>Corporate businesses</h3><p>Cash handling and electronic security for corporate head offices and sites.</p><a class="card-link" href="./industries.html">Learn more</a></div>
+          <div class="card reveal"><span class="icon"><i class="bi bi-shop" aria-hidden="true"></i></span><h3>Retail &amp; commercial</h3><p>Cash collection and surveillance for retail and commercial organisations.</p><a class="card-link" href="./industries.html">Learn more</a></div>
+          <div class="card reveal"><span class="icon"><i class="bi bi-patch-check" aria-hidden="true"></i></span><h3>Other eligible businesses</h3><p>Other business customers that meet our eligibility criteria are welcome to enquire.</p><a class="card-link" href="./industries.html">Learn more</a></div>
+        </div>
       </div>
     </section>
 
-    <!-- Footer -->
-    <footer class="footer">
+    <section class="section">
       <div class="container">
-        <p>&copy; <span id="year"></span> GlowStudio. All rights reserved.</p>
-        <nav aria-label="Footer">
-          <ul class="footer-links" role="list">
-            <li><a href="#hero">Home</a></li>
-            <li><a href="#services">Services</a></li>
-            <li><a href="#gallery">Gallery</a></li>
-            <li><a href="#booking">Book</a></li>
+        <div class="cta-band reveal">
+          <div>
+            <h2>Let's discuss your business requirements.</h2>
+            <p>Tell us about your organisation and our team will arrange a consultation.</p>
+          </div>
+          <a href="./consultation.html" class="btn btn-gold">Request a consultation</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>Phoenix Armour (Pvt.) Ltd.</h3>
+          <p style="font-size: var(--fs-small);">P &amp; O Plaza, I.I. Chundrigar Road,<br />Karachi, Pakistan</p>
+          <p style="font-size: var(--fs-small);">Phone: +92 21 111 288 288<br />Email: info@phoenix.com.pk</p>
+        </div>
+        <div>
+          <h3>Services</h3>
+          <ul>
+            <li><a href="./cash-in-transit.html">Cash-in-Transit</a></li>
+            <li><a href="./cash-management.html">Cash Management</a></li>
+            <li><a href="./safekeeping.html">Vault &amp; Safekeeping</a></li>
+            <li><a href="./electronic-security.html">Electronic Security</a></li>
           </ul>
-        </nav>
+        </div>
+        <div>
+          <h3>Company</h3>
+          <ul>
+            <li><a href="./about.html">About Us</a></li>
+            <li><a href="./leadership.html">Leadership</a></li>
+            <li><a href="./network.html">Our Network</a></li>
+            <li><a href="./careers.html">Careers</a></li>
+            <li><a href="./news.html">News &amp; Insights</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Legal</h3>
+          <ul>
+            <li><a href="./privacy.html">Privacy Policy</a></li>
+            <li><a href="./terms.html">Terms &amp; Conditions</a></li>
+            <li><a href="./accessibility.html">Accessibility Statement</a></li>
+            <li><a href="./contact.html">Contact Us</a></li>
+          </ul>
+        </div>
       </div>
-    </footer>
+      <div class="footer-bottom">
+        <p style="margin:0;">&copy; <span id="year"></span> Phoenix Armour (Pvt.) Ltd. All rights reserved.</p>
+        <p style="margin:0;">Official company logo and photography pending brand asset supply.</p>
+      </div>
+    </div>
+  </footer>
 
-    <script src="./js/app.js"></script>
-  </body>
+  <button class="to-top" aria-label="Back to top"><i class="bi bi-arrow-up" aria-hidden="true"></i></button>
+  <script src="./js/navigation.js"></script>
+  <script src="./js/components.js"></script>
+  <script src="./js/forms.js"></script>
+  <script src="./js/main.js"></script>
+</body>
 </html>

@@ -1,0 +1,18 @@
+/* Mobile-first adjustments: the base styles already reflow via auto-fit grids.
+   These rules handle navigation collapse and small-screen refinements. */
+@media (max-width: 1023px) {
+  .nav-list { display: none; }
+  .burger { display: inline-flex; }
+  .nav-inner { flex-wrap: wrap; }
+}
+@media (max-width: 767px) {
+  .hero { padding-block: var(--space-5); }
+  .hero-actions .btn { flex: 1 1 100%; }
+  .timeline li { grid-template-columns: 1fr; gap: 0.25rem; }
+  .cta-band { flex-direction: column; align-items: flex-start; }
+  .cta-band .btn { width: 100%; }
+  .to-top { right: 0.9rem; bottom: 0.9rem; }
+}
+@media (min-width: 1440px) {
+  .container { width: min(100% - 4rem, 1240px); }
+}
