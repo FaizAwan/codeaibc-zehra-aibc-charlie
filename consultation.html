@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Request a Business Consultation | Phoenix Armour (Pvt.) Ltd.</title>
+  <meta name="description" content="Request a business consultation with Phoenix Armour: tell us about your organisation, industry and required service, and our team will respond." />
+  <link rel="canonical" href="./consultation.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+  <link rel="stylesheet" href="./css/responsive.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="./index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">PA</span>
+        <span class="brand-name">Phoenix Armour<small>Private Limited</small></span>
+      </a>
+      <nav aria-label="Primary">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="./index.html">Home</a></li>
+          <li>
+            <button class="nav-link" data-dropdown aria-expanded="false" aria-haspopup="true">About <i class="bi bi-chevron-down chev" aria-hidden="true"></i></button>
+            <ul class="dropdown">
+              <li><a href="./about.html">About Phoenix Armour</a></li>
+              <li><a href="./leadership.html">Leadership &amp; Management</a></li>
+              <li><a href="./network.html">Our Network</a></li>
+              <li><a href="./faq.html">Frequently Asked Questions</a></li>
+            </ul>
+          </li>
+          <li>
+            <button class="nav-link" data-dropdown aria-expanded="false" aria-haspopup="true">Services <i class="bi bi-chevron-down chev" aria-hidden="true"></i></button>
+            <ul class="dropdown">
+              <li><a href="./services.html">All Services</a></li>
+              <li><a href="./cash-in-transit.html">Cash-in-Transit</a></li>
+              <li><a href="./cash-management.html">Cash Management</a></li>
+              <li><a href="./safekeeping.html">Vault &amp; Safekeeping</a></li>
+              <li><a href="./electronic-security.html">Electronic Security</a></li>
+            </ul>
+          </li>
+          <li><a class="nav-link" href="./industries.html">Industries</a></li>
+          <li><a class="nav-link" href="./news.html">News &amp; Insights</a></li>
+          <li><a class="nav-link" href="./careers.html">Careers</a></li>
+        </ul>
+      </nav>
+      <a href="./contact.html" class="btn btn-gold">Contact Us</a>
+      <button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav"><i class="bi bi-list" aria-hidden="true"></i></button>
+    </div>
+    <div class="container mobile-nav" id="mobileNav">
+      <ul>
+        <li><a href="./index.html">Home</a></li>
+        <li class="group-label">About</li>
+        <li><a href="./about.html">About Phoenix Armour</a></li>
+        <li><a href="./leadership.html">Leadership &amp; Management</a></li>
+        <li><a href="./network.html">Our Network</a></li>
+        <li><a href="./faq.html">FAQ</a></li>
+        <li class="group-label">Services</li>
+        <li><a href="./services.html">All Services</a></li>
+        <li><a href="./cash-in-transit.html">Cash-in-Transit</a></li>
+        <li><a href="./cash-management.html">Cash Management</a></li>
+        <li><a href="./safekeeping.html">Vault &amp; Safekeeping</a></li>
+        <li><a href="./electronic-security.html">Electronic Security</a></li>
+        <li><a href="./industries.html">Industries We Serve</a></li>
+        <li><a href="./news.html">News &amp; Insights</a></li>
+        <li><a href="./careers.html">Careers</a></li>
+        <li><a href="./contact.html">Contact Us</a></li>
+        <li><a href="./consultation.html">Request a Consultation</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <p class="breadcrumb"><a href="./index.html">Home</a> / Request a Consultation</p>
+        <h1>Request a Business Consultation</h1>
+        <p>Tell us about your organisation and the services you require. Our team will respond promptly.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container split" style="align-items:start;">
+        <form class="form" data-validate novalidate style="max-width:none;">
+          <div class="form-row">
+            <div class="field">
+              <label for="qs-name">Full name *</label>
+              <input id="qs-name" name="name" type="text" required autocomplete="name" />
+              <span class="field-error" data-error-for="qs-name" aria-live="polite"></span>
+            </div>
+            <div class="field">
+              <label for="qs-company">Company name *</label>
+              <input id="qs-company" name="company" type="text" required autocomplete="organization" />
+              <span class="field-error" data-error-for="qs-company" aria-live="polite"></span>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="qs-email">Business email *</label>
+              <input id="qs-email" name="email" type="email" required autocomplete="email" />
+              <span class="field-error" data-error-for="qs-email" aria-live="polite"></span>
+            </div>
+            <div class="field">
+              <label for="qs-phone">Contact number *</label>
+              <input id="qs-phone" name="phone" type="tel" required autocomplete="tel" />
+              <span class="field-error" data-error-for="qs-phone" aria-live="polite"></span>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="qs-industry">Industry *</label>
+              <select id="qs-industry" name="industry" required>
+                <option value="">Please select…</option>
+                <option>Banking &amp; financial institution</option>
+                <option>Development finance institution</option>
+                <option>Multinational company</option>
+                <option>Corporate business</option>
+                <option>Retail &amp; commercial organisation</option>
+                <option>Other</option>
+              </select>
+              <span class="field-error" data-error-for="qs-industry" aria-live="polite"></span>
+            </div>
+            <div class="field">
+              <label for="qs-service">Required service *</label>
+              <select id="qs-service" name="service" required>
+                <option value="">Please select…</option>
+                <option>Cash-in-Transit</option>
+                <option>Cash Management</option>
+                <option>Vault &amp; Safekeeping</option>
+                <option>Electronic Security</option>
+                <option>Multiple services / not sure yet</option>
+              </select>
+              <span class="field-error" data-error-for="qs-service" aria-live="polite"></span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="qs-city">City *</label>
+            <input id="qs-city" name="city" type="text" required autocomplete="address-level2" />
+            <span class="field-error" data-error-for="qs-city" aria-live="polite"></span>
+          </div>
+          <div class="field">
+            <label for="qs-message">Message</label>
+            <textarea id="qs-message" name="message" placeholder="Briefly describe your requirements…"></textarea>
+            <span class="field-error" data-error-for="qs-message" aria-live="polite"></span>
+          </div>
+          <div class="honeypot" aria-hidden="true">
+            <label for="qs-website">Website</label>
+            <input id="qs-website" type="text" name="website" tabindex="-1" autocomplete="off" />
+          </div>
+          <p class="form-status" aria-live="polite"></p>
+          <p class="form-note">Your details are used only to respond to this enquiry, as described in our <a href="./privacy.html">Privacy Policy</a>.</p>
+          <p><button type="submit" class="btn btn-gold">Submit request</button></p>
+        </form>
+
+        <aside class="reveal">
+          <h2>What happens next</h2>
+          <div class="grid" style="gap:var(--space-2);">
+            <div class="card card--gold-top"><h3>1. Review</h3><p>We review your organisation, industry and required services.</p></div>
+            <div class="card card--gold-top"><h3>2. Discussion</h3><p>A member of our team contacts you to understand your operating environment.</p></div>
+            <div class="card card--gold-top"><h3>3. Proposal</h3><p>We confirm eligibility, coverage and proposed service standards in writing.</p></div>
+          </div>
+          <p style="margin-top:var(--space-2);font-size:var(--fs-small);color:var(--clr-muted);">Prefer to talk now? Call <a href="tel:+921111288288">+92 21 111 288 288</a> or email <a href="mailto:info@phoenix.com.pk">info@phoenix.com.pk</a>.</p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>Phoenix Armour (Pvt.) Ltd.</h3>
+          <p style="font-size: var(--fs-small);">P &amp; O Plaza, I.I. Chundrigar Road,<br />Karachi, Pakistan</p>
+          <p style="font-size: var(--fs-small);">Phone: +92 21 111 288 288<br />Email: info@phoenix.com.pk</p>
+        </div>
+        <div>
+          <h3>Services</h3>
+          <ul>
+            <li><a href="./cash-in-transit.html">Cash-in-Transit</a></li>
+            <li><a href="./cash-management.html">Cash Management</a></li>
+            <li><a href="./safekeeping.html">Vault &amp; Safekeeping</a></li>
+            <li><a href="./electronic-security.html">Electronic Security</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Company</h3>
+          <ul>
+            <li><a href="./about.html">About Us</a></li>
+            <li><a href="./leadership.html">Leadership</a></li>
+            <li><a href="./network.html">Our Network</a></li>
+            <li><a href="./careers.html">Careers</a></li>
+            <li><a href="./news.html">News &amp; Insights</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Legal</h3>
+          <ul>
+            <li><a href="./privacy.html">Privacy Policy</a></li>
+            <li><a href="./terms.html">Terms &amp; Conditions</a></li>
+            <li><a href="./accessibility.html">Accessibility Statement</a></li>
+            <li><a href="./contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p style="margin:0;">&copy; <span id="year"></span> Phoenix Armour (Pvt.) Ltd. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="to-top" aria-label="Back to top"><i class="bi bi-arrow-up" aria-hidden="true"></i></button>
+  <script src="./js/navigation.js"></script>
+  <script src="./js/components.js"></script>
+  <script src="./js/forms.js"></script>
+  <script src="./js/main.js"></script>
+</body>
+</html>
