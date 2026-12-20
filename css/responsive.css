@@ -1,115 +1,55 @@
-/* Responsive Styles for Phoenix Armour Site */
+/* responsive.css – Mobile‑first, breakpoints up to 1440px */
+:root {
+  --bp-sm: 480px;
+  --bp-md: 768px;
+  --bp-lg: 1024px;
+  --bp-xl: 1280px;
+}
 
-/* Mobile first – base styles already in style.css */
-
-/* Small tablets (≥600px) */
-@media (min-width: 600px) {
-  .container {
-    max-width: 540px;
-    padding-left: 1.5rem;
-    padding-right: 1.5rem;
+/* Small screens */
+@media (min-width: var(--bp-sm)) {
+  .nav-list {
+    flex-direction: row;
+    gap: 1rem;
   }
-
-  .hero {
-    padding: 4rem 0;
-    text-align: left;
-  }
-
   .hero h1 {
-    font-size: clamp(2rem, 5vw, 3rem);
+    font-size: clamp(2rem, 4vw, 3.5rem);
   }
+}
 
+/* Medium screens */
+@media (min-width: var(--bp-md)) {
   .hero-actions {
+    gap: 1.5rem;
+  }
+  .split {
     display: flex;
-    gap: 1rem;
-    justify-content: flex-start;
+    gap: 2rem;
   }
-
-  .nav-inner .nav-list {
-    display: flex;
-    gap: 1rem;
+  .split > .reveal:first-child {
+    flex: 1 1 55%;
   }
-
-  .nav-inner .burger {
-    display: none;
-  }
-
-  .mobile-nav {
-    display: none !important;
+  .split > .reveal:last-child {
+    flex: 1 1 45%;
   }
 }
 
-/* Large tablets / small desktops (≥768px) */
-@media (min-width: 768px) {
-  .container {
-    max-width: 720px;
-  }
-
-  .section .split {
-    display: flex;
-    gap: 2rem;
-    align-items: center;
-  }
-
-  .section .split > div {
-    flex: 1;
-  }
-
-  .footer-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 2rem;
-  }
-
-  .hero {
-    padding: 6rem 0;
-  }
-}
-
-/* Desktops (≥992px) */
-@media (min-width: 992px) {
-  .container {
-    max-width: 960px;
-  }
-
+/* Large screens */
+@media (min-width: var(--bp-lg)) {
   .hero h1 {
-    font-size: clamp(2.5rem, 4vw, 3.5rem);
+    font-size: clamp(2.5rem, 3vw, 4rem);
   }
-
-  .hero p {
-    font-size: 1.125rem;
-  }
-
-  .nav-inner .nav-list {
-    gap: 2rem;
-  }
-
-  .footer-grid {
-    gap: 3rem;
+  .hero-actions a {
+    min-width: 180px;
   }
 }
 
-/* Large desktops (≥1200px) */
-@media (min-width: 1200px) {
+/* Extra large screens */
+@media (min-width: var(--bp-xl)) {
   .container {
-    max-width: 1140px;
+    max-width: 1280px;
   }
-
-  .hero {
-    padding: 8rem 0;
-  }
-
-  .section .split {
-    gap: 3rem;
-  }
-}
-
-/* Prefer reduced motion */
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.001ms !important;
-    scroll-behavior: auto !important;
+  .footer-grid {
+    grid-template-columns: repeat(4, 1fr);
   }
 }
