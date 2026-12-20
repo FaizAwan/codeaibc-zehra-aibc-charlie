@@ -1,112 +1,97 @@
-/*
- * navigation-enhancements.js
- * Enhances the primary navigation with accessible dropdowns,
- * mobile burger menu toggle, and keyboard interactions.
+/* navigation-enhancements.js
+ *
+ * Enhances the site navigation:
+ * - Toggles mobile menu visibility.
+ * - Handles dropdown open/close.
+ * - Adds smooth scrolling for intra-page anchors.
+ * - Debounces resize events for performance.
+ *
+ * All selectors are relative to the DOM structure in index.html.
  * No external dependencies.
  */
 
-document.addEventListener('DOMContentLoaded', () => {
-  const nav = document.querySelector('header.site-header nav');
+(function () {
+  // Utility: debounce function
+  function debounce(fn, wait = 200) {
+    let timeout;
+    return function (...args) {
+      clearTimeout(timeout);
+      timeout = setTimeout(() => fn.apply(this, args), wait);
+    };
+  }
+
+  // Mobile menu toggle
   const burger = document.querySelector('.burger');
   const mobileNav = document.getElementById('mobileNav');
 
-  // Toggle mobile menu
   if (burger && mobileNav) {
     burger.addEventListener('click', () => {
       const expanded = burger.getAttribute('aria-expanded') === 'true';
-      burger.setAttribute('aria-expanded', String(!expanded));
-      mobileNav.hidden = expanded;
+      burger.setAttribute('aria-expanded', !expanded);
+      mobileNav.style.display = expanded ? 'none' : 'block';
+      mobileNav.setAttribute('aria-hidden', expanded);
     });
 
     // Close mobile menu when a link is clicked
-    mobileNav.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
+    mobileNav.addEventListener('click', (e) => {
+      if (e.target.tagName === 'A') {
         burger.setAttribute('aria-expanded', 'false');
-        mobileNav.hidden = true;
-      });
+        mobileNav.style.display = 'none';
+        mobileNav.setAttribute('aria-hidden', 'true');
+      }
     });
   }
 
-  // Dropdown handling for desktop navigation
-  const dropdownButtons = nav.querySelectorAll('button[data-dropdown]');
-
-  dropdownButtons.forEach(button => {
-    const dropdown = button.parentElement.querySelector('.dropdown');
-
-    // Open/close on click
-    button.addEventListener('click', (e) => {
-      const isOpen = button.getAttribute('aria-expanded') === 'true';
-      closeAllDropdowns();
-      button.setAttribute('aria-expanded', String(!isOpen));
-      dropdown.hidden = isOpen;
+  // Dropdown menu handling
+  const dropdownButtons = document.querySelectorAll('[data-dropdown]');
+  dropdownButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', !expanded);
+      const nextUl = btn.nextElementSibling;
+      if (nextUl && nextUl.classList.contains('dropdown')) {
+        nextUl.style.display = expanded ? 'none' : 'block';
+        nextUl.setAttribute('aria-hidden', expanded);
+      }
     });
 
-    // Close when clicking outside
+    // Close dropdown if clicking outside
     document.addEventListener('click', (e) => {
-      if (!button.contains(e.target) && !dropdown.contains(e.target)) {
-        button.setAttribute('aria-expanded', 'false');
-        dropdown.hidden = true;
-      }
-    });
-
-    // Keyboard navigation
-    button.addEventListener('keydown', (e) => {
-      // Space or Enter opens the menu
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        button.click();
-      }
-      // Escape closes the menu
-      if (e.key === 'Escape') {
-        button.setAttribute('aria-expanded', 'false');
-        dropdown.hidden = true;
-        button.focus();
-      }
-      // ArrowDown moves into the menu
-      if (e.key === 'ArrowDown') {
-        e.preventDefault();
-        if (dropdown.hidden) {
-          button.click();
+      if (!btn.contains(e.target) && !btn.nextElementSibling.contains(e.target)) {
+        btn.setAttribute('aria-expanded', 'false');
+        const nextUl = btn.nextElementSibling;
+        if (nextUl && nextUl.classList.contains('dropdown')) {
+          nextUl.style.display = 'none';
+          nextUl.setAttribute('aria-hidden', 'true');
         }
-        const firstItem = dropdown.querySelector('a');
-        if (firstItem) firstItem.focus();
       }
-    });
-
-    // Keyboard navigation inside dropdown
-    const links = dropdown.querySelectorAll('a');
-    links.forEach((link, idx) => {
-      link.addEventListener('keydown', (e) => {
-        if (e.key === 'ArrowDown') {
-          e.preventDefault();
-          const next = links[(idx + 1) % links.length];
-          next.focus();
-        }
-        if (e.key === 'ArrowUp') {
-          e.preventDefault();
-          const prev = links[(idx - 1 + links.length) % links.length];
-          prev.focus();
-        }
-        if (e.key === 'Escape') {
-          button.setAttribute('aria-expanded', 'false');
-          dropdown.hidden = true;
-          button.focus();
-        }
-      });
     });
   });
 
-  function closeAllDropdowns() {
-    dropdownButtons.forEach(btn => {
-      const dd = btn.parentElement.querySelector('.dropdown');
-      btn.setAttribute('aria-expanded', 'false');
-      if (dd) dd.hidden = true;
+  // Smooth scrolling for anchor links
+  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+    anchor.addEventListener('click', function (e) {
+      const targetId = this.getAttribute('href').substring(1);
+      const targetEl = document.getElementById(targetId);
+      if (targetEl) {
+        e.preventDefault();
+        targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
     });
-  }
-
-  // Ensure dropdowns are hidden on load (helps with no-JS fallback)
-  dropdownButtons.forEach(btn => {
-    const dd = btn.parentElement.querySelector('.dropdown');
-    if (dd) dd.hidden = true;
   });
-});
+
+  // Handle window resize for accessibility
+  window.addEventListener(
+    'resize',
+    debounce(() => {
+      if (window.innerWidth > 768) {
+        // Ensure mobile nav hidden on larger screens
+        if (mobileNav) {
+          mobileNav.style.display = 'none';
+          mobileNav.setAttribute('aria-hidden', 'true');
+          burger.setAttribute('aria-expanded', 'false');
+        }
+      }
+    })
+  );
+})();
