@@ -1,105 +1,104 @@
 /**
- * Navigation enhancement script for Phoenix Armour website.
- * Handles:
- *   - Mobile hamburger menu toggle
- *   - Desktop dropdown menus
- *   - Accessible focus/blur handling
- *   - Smooth close on outside click / Escape key
- *
- * No external dependencies – pure vanilla JS.
- * Assumes the following markup:
- *   - <button class="burger" data-attr="..."> for mobile
- *   - <button class="nav-link" data-dropdown> for desktop dropdown triggers
- *   - <ul class="dropdown"> inside each dropdown parent
- *   - <div class="mobile-nav" id="mobileNav"> for mobile navigation container
+ * Navigation enhancements for Phoenix Armour website.
+ * Adds keyboard accessibility, focus management, and
+ * smooth scrolling for in-page anchors.
+ * Uses no external dependencies.
  */
 
 (() => {
-  /* ---------- Utility helpers ---------- */
-  const isTouchDevice = () => 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+  const navLinks = document.querySelectorAll('nav a, .mobile-nav a');
+  const dropdownButtons = document.querySelectorAll('[data-dropdown]');
 
-  /* ---------- Mobile navigation ---------- */
-  const burgerBtn = document.querySelector('.burger');
-  const mobileNav = document.getElementById('mobileNav');
+  /* -------------------- Keyboard navigation -------------------- */
 
-  const closeMobileNav = () => {
-    burgerBtn.setAttribute('aria-expanded', 'false');
-    burgerBtn.setAttribute('aria-label', 'Open menu');
-    mobileNav.classList.remove('open');
-  };
-
-  const openMobileNav = () => {
-    burgerBtn.setAttribute('aria-expanded', 'true');
-    burgerBtn.setAttribute('aria-label', 'Close menu');
-    mobileNav.classList.add('open');
-  };
-
-  const toggleMobileNav = () => {
-    const expanded = burgerBtn.getAttribute('aria-expanded') === 'true';
-    expanded ? closeMobileNav() : openMobileNav();
-  };
-
-  burgerBtn.addEventListener('click', toggleMobileNav);
-
-  // Close on Escape key
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && mobileNav.classList.contains('open')) {
-      closeMobileNav();
-    }
-  });
-
-  // Close when clicking outside
-  document.addEventListener('click', e => {
-    if (!mobileNav.contains(e.target) && !burgerBtn.contains(e.target) && mobileNav.classList.contains('open')) {
-      closeMobileNav();
-    }
-  });
-
-  /* ---------- Desktop dropdowns ---------- */
-  const dropdownToggles = document.querySelectorAll('button[data-dropdown]');
-
-  const closeAllDropdowns = () => {
-    dropdownToggles.forEach(btn => {
-      btn.setAttribute('aria-expanded', 'false');
-      const menu = btn.nextElementSibling;
-      if (menu && menu.classList.contains('dropdown')) {
-        menu.setAttribute('hidden', '');
-      }
-    });
-  };
-
-  const toggleDropdown = (e) => {
-    const btn = e.currentTarget;
-    const expanded = btn.getAttribute('aria-expanded') === 'true';
-    closeAllDropdowns();
-    if (!expanded) {
-      btn.setAttribute('aria-expanded', 'true');
-      const menu = btn.nextElementSibling;
-      if (menu && menu.classList.contains('dropdown')) {
-        menu.removeAttribute('hidden');
-      }
-    }
-    e.stopPropagation();
-  };
-
-  dropdownToggles.forEach(btn => {
-    btn.addEventListener('click', toggleDropdown);
-    // Keyboard accessibility
-    btn.addEventListener('keydown', e => {
+  // Allow tabbing into dropdowns and open with Enter/Space
+  dropdownButtons.forEach(button => {
+    button.setAttribute('tabindex', '0');
+    button.addEventListener('keydown', e => {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
-        toggleDropdown(e);
+        toggleDropdown(button);
       }
     });
   });
 
-  // Close dropdowns when clicking elsewhere
-  document.addEventListener('click', closeAllDropdowns);
-
-  // Close on Escape key
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape') {
-      closeAllDropdowns();
-    }
+  // Close dropdown when focus leaves
+  document.addEventListener('focusin', e => {
+    dropdownButtons.forEach(btn => {
+      const open = btn.getAttribute('aria-expanded') === 'true';
+      if (open && !btn.contains(e.target)) {
+        closeDropdown(btn);
+      }
+    });
   });
+
+  /* -------------------- Dropdown handling -------------------- */
+
+  function toggleDropdown(button) {
+    const isOpen = button.getAttribute('aria-expanded') === 'true';
+    if (isOpen) {
+      closeDropdown(button);
+    } else {
+      openDropdown(button);
+    }
+  }
+
+  function openDropdown(button) {
+    button.setAttribute('aria-expanded', 'true');
+    const dropdown = button.nextElementSibling;
+    if (dropdown && dropdown.classList.contains('dropdown')) {
+      dropdown.style.display = 'block';
+      // Focus first link inside dropdown for accessibility
+      const firstLink = dropdown.querySelector('a');
+      if (firstLink) firstLink.focus();
+    }
+  }
+
+  function closeDropdown(button) {
+    button.setAttribute('aria-expanded', 'false');
+    const dropdown = button.nextElementSibling;
+    if (dropdown && dropdown.classList.contains('dropdown')) {
+      dropdown.style.display = 'none';
+    }
+  }
+
+  /* -------------------- Smooth scroll -------------------- */
+
+  navLinks.forEach(link => {
+    link.addEventListener('click', e => {
+      const href = link.getAttribute('href');
+      if (href && href.startsWith('#')) {
+        e.preventDefault();
+        const target = document.querySelector(href);
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth' });
+          history.pushState(null, '', href);
+        }
+      }
+    });
+  });
+
+  /* -------------------- Burger menu -------------------- */
+
+  const burger = document.querySelector('.burger');
+  const mobileNav = document.getElementById('mobileNav');
+
+  if (burger && mobileNav) {
+    burger.addEventListener('click', () => {
+      const expanded = burger.getAttribute('aria-expanded') === 'true';
+      burger.setAttribute('aria-expanded', String(!expanded));
+      mobileNav.style.display = expanded ? 'none' : 'block';
+      mobileNav.setAttribute('aria-hidden', String(expanded));
+    });
+
+    // Close mobile nav when clicking a link
+    const mobileLinks = mobileNav.querySelectorAll('a');
+    mobileLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        burger.setAttribute('aria-expanded', 'false');
+        mobileNav.style.display = 'none';
+        mobileNav.setAttribute('aria-hidden', 'true');
+      });
+    });
+  }
 })();
