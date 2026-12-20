@@ -1,18 +1,227 @@
-/* Mobile-first adjustments: the base styles already reflow via auto-fit grids.
-   These rules handle navigation collapse and small-screen refinements. */
-@media (max-width: 1023px) {
-  .nav-list { display: none; }
-  .burger { display: inline-flex; }
-  .nav-inner { flex-wrap: wrap; }
+/* Responsive Layouts - Mobile First */
+
+/* Variables (same as in style.css) */
+:root {
+  --max-width: 1200px;
+  --gap: 1.5rem;
 }
-@media (max-width: 767px) {
-  .hero { padding-block: var(--space-5); }
-  .hero-actions .btn { flex: 1 1 100%; }
-  .timeline li { grid-template-columns: 1fr; gap: 0.25rem; }
-  .cta-band { flex-direction: column; align-items: flex-start; }
-  .cta-band .btn { width: 100%; }
-  .to-top { right: 0.9rem; bottom: 0.9rem; }
+
+/* Base typography adjustments */
+html {
+  font-size: 100%;
 }
+
+@media (min-width: 360px) {
+  html {
+    font-size: 93.75%; /* 15px */
+  }
+}
+@media (min-width: 480px) {
+  html {
+    font-size: 96.88%; /* 15.5px */
+  }
+}
+@media (min-width: 640px) {
+  html {
+    font-size: 100%; /* 16px */
+  }
+}
+
+/* Container */
+.container {
+  width: 90%;
+  max-width: var(--max-width);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Header & Navigation */
+.site-header .nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.site-header nav {
+  display: none;
+}
+
+.site-header .burger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+/* Mobile navigation panel */
+.mobile-nav {
+  display: none;
+  background-color: var(--color-bg);
+  padding: var(--gap);
+  box-shadow: var(--shadow);
+}
+
+.mobile-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.mobile-nav li {
+  margin-bottom: var(--gap);
+}
+
+.mobile-nav a,
+.mobile-nav .group-label {
+  display: block;
+  padding: 0.5rem 0;
+  color: var(--color-primary);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+/* Show mobile nav when burger is active */
+.burger[aria-expanded="true"] + .mobile-nav,
+.mobile-nav[aria-hidden="false"] {
+  display: block;
+}
+
+/* Hero Section */
+.hero {
+  padding: 4rem 0;
+  text-align: center;
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+  color: #fff;
+}
+
+/* Section spacing */
+.section {
+  padding: 3rem 0;
+}
+
+/* Split layout */
+.split {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+}
+
+/* Reveal animation placeholder */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+/* When in view (JS will add .in-view) */
+.reveal.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Footer */
+.site-footer {
+  background-color: var(--color-bg);
+  padding: 3rem 0;
+  color: var(--color-primary);
+}
+
+/* Media Queries */
+
+/* Small tablets (≥ 600px) */
+@media (min-width: 600px) {
+  .site-header nav {
+    display: block;
+  }
+  .site-header .burger {
+    display: none;
+  }
+  .mobile-nav {
+    display: none !important;
+  }
+
+  .split {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .split > div {
+    flex: 1;
+  }
+
+  .hero {
+    text-align: left;
+    padding: 6rem 0;
+  }
+}
+
+/* Medium desktops (≥ 992px) */
+@media (min-width: 992px) {
+  .hero {
+    padding: 8rem 0;
+  }
+
+  .section {
+    padding: 4rem 0;
+  }
+
+  .nav-list {
+    display: flex;
+    gap: var(--gap);
+  }
+
+  .nav-list li {
+    position: relative;
+  }
+
+  .dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 180px;
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    box-shadow: var(--shadow);
+    display: none;
+    z-index: 1000;
+  }
+
+  .nav-link[data-dropdown]:focus + .dropdown,
+  .nav-link[data-dropdown]:hover + .dropdown,
+  .nav-link[data-dropdown][aria-expanded="true"] + .dropdown,
+  .dropdown:hover,
+  .dropdown:focus-within {
+    display: block;
+  }
+
+  .dropdown li a {
+    padding: 0.75rem 1rem;
+    display: block;
+    color: var(--color-primary);
+  }
+
+  .dropdown li a:hover,
+  .dropdown li a:focus {
+    background-color: var(--color-primary);
+    color: #fff;
+  }
+}
+
+/* Large screens (≥ 1440px) */
 @media (min-width: 1440px) {
-  .container { width: min(100% - 4rem, 1240px); }
+  .container {
+    width: 85%;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .hero p {
+    font-size: clamp(1.125rem, 2.5vw, 1.5rem);
+  }
 }
